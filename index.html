@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://easydestiny.github.io/Whitephone/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@200;300;500&family=Song+Myung&display=swap">
 <style>
 /* a white page that ink climbs: the hero is paper, everything after it is what the ink left */
@@ -165,15 +165,18 @@ footer p{position:relative;z-index:3;font:400 clamp(23px,6vw,40px)/1.6 var(--d)}
 
 <button id="note" type="button" aria-pressed="false" aria-label="노래 틀기: 요루시카 아부쿠(거품)"><i aria-hidden="true">♪</i><span>ヨルシカ 「あぶく」</span></button>
 <script>{
+let pl,ready=false,want=false,vol=100;
+// 화면을 누른 순간 노래 시작. 삐 소리 동안은 조금 작게
+const song=v=>{vol=v;want=true;if(ready){pl.setVolume(v);pl.playVideo()}};
 const $=i=>document.getElementById(i),B=document.body,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 B.classList.add('js');
 const intro=$('intro');let live=true;
-const enter=()=>{if(!live)return;live=false;B.classList.remove('pre');intro.classList.add('gone');scrollTo(0,0);setTimeout(()=>intro.remove(),1100);watch()};
+const enter=()=>{if(!live)return;live=false;B.classList.remove('pre');intro.classList.add('gone');if(ready)pl.setVolume(100);vol=100;scrollTo(0,0);setTimeout(()=>intro.remove(),1100);watch()};
 // 심전도: 뛰다가, 멈추고, 다른 심장으로 다시 뛴다
 if(still){live=true;enter()}else{
 const c=$('ecg'),g=c.getContext('2d'),vo=$('vo');let W,H;
 const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0)};size();addEventListener('resize',size);
-let ac,buf,beats=[],gap=1.1,next=.6,run=false,flat=false,started=false,T0=performance.now(),last=0,px=null,py;const now=()=>(performance.now()-T0)/1000;
+let ac,buf,beats=[],gap=.75,next=.6,run=false,flat=false,started=false,T0=performance.now(),last=0,px=null,py;const now=()=>(performance.now()-T0)/1000;
 const tone=(d,v)=>{if(!ac)return;const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;o.frequency.value=940;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.01);a.gain.setValueAtTime(v,t+d-.03);a.gain.linearRampToValueAtTime(0,t+d);o.connect(a).connect(ac.destination);o.start();o.stop(t+d)};
 const beat=()=>{beats.push(now());if(ac&&buf){const s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);s.start()}tone(.09,.05)};
 const wave=d=>d<0||d>.42?0:d<.03?-.2*d/.03:d<.07?-.2+1.2*(d-.03)/.04:d<.11?1-1.4*(d-.07)/.04:d<.14?-.4+.4*(d-.11)/.03:d>.22?.2*Math.sin((d-.22)/.2*Math.PI):0;
@@ -186,17 +189,17 @@ last=t;requestAnimationFrame(draw)};requestAnimationFrame(draw);
 const W8=ms=>new Promise(r=>setTimeout(r,ms));
 const say=async(s,ms)=>{vo.textContent=s;await W8(60);vo.classList.add('on');await W8(ms);vo.classList.remove('on');await W8(900)};
 vo.textContent='나무아미타불을 몇 번 외면 바늘이 빠지는지,';vo.classList.add('on');
-const go=async()=>{if(started)return;started=true;$('hint').style.opacity=0;clearTimeout(auto);
-try{ac=new(window.AudioContext||webkitAudioContext)();ac.resume();fetch('beat.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b,d=>buf=d,()=>{})).catch(()=>{})}catch(e){}
+const go=async()=>{if(started)return;started=true;song(45);$('hint').style.opacity=0;clearTimeout(auto);
+try{ac=new(window.AudioContext||webkitAudioContext)();ac.resume();fetch('beat.mp3?v=2').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b,d=>buf=d,()=>{})).catch(()=>{})}catch(e){}
 vo.classList.remove('on');await W8(900);next=now();run=true;
-await say('…그 사람 몫까지 살려면,',2100);if(!live)return;gap=.72;
+await say('…그 사람 몫까지 살려면,',2100);if(!live)return;gap=.6;
 await say('저는 9점은 돼야 하거든요.',2300);if(!live)return;gap=.4;
 await say('살고싶어. 살고싶어. 인간으로….',2300);if(!live)return;
 flat=true;tone(2.2,.045);await W8(2700);if(!live)return;
 beat();$('spl').classList.add('on');$('ttl').classList.add('on');c.style.opacity=0;await W8(1100);if(!live)return;beat();await W8(1100);if(!live)return;beat();
 await W8(500);$('ttl').classList.remove('on');$('spl').classList.add('full');await W8(1050);enter();setTimeout(()=>ac&&ac.close(),900)};
-const auto=setTimeout(go,9000);intro.addEventListener('click',go);
-$('skip').addEventListener('click',e=>{e.stopPropagation();clearTimeout(auto);started=true;if(ac)ac.close();enter()});
+const auto=setTimeout(go,15000);intro.addEventListener('click',go);
+$('skip').addEventListener('click',e=>{e.stopPropagation();clearTimeout(auto);started=true;if(ac)ac.close();song(100);enter()});
 }
 // 들어오는 글
 function watch(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);const z=e.target.querySelector('.gl');if(z)setTimeout(()=>zap(z),500)}}),{threshold:.08,rootMargin:'0px 0px -5% 0px'});
@@ -211,9 +214,9 @@ addEventListener('scroll',mv,{passive:true});addEventListener('resize',mv);mv();
 const ph=$('photo');ph.addEventListener('click',e=>{const r=ph.getBoundingClientRect();if(e.detail){ph.style.setProperty('--x',(e.clientX-r.left)/r.width*100+'%');ph.style.setProperty('--y',(e.clientY-r.top)/r.height*100+'%')}
 const on=ph.getAttribute('aria-pressed')!=='true';ph.setAttribute('aria-pressed',on);$('cap').textContent=on?'비밀 프로필 속 모습':'공개 프로필 속 모습'});
 // 노래: 공식 영상을 미리 불러 두고, 단추를 누르는 순간 재생
-const nt=$('note'),VID='OHAjc-ayhus';let pl,ready=false,want=false;
+const nt=$('note'),VID='OHAjc-ayhus';
 const st8=on=>{nt.classList.toggle('p',on);nt.setAttribute('aria-pressed',on)};
-window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('ytp',{width:'100%',height:'200',videoId:VID,playerVars:{playsinline:1,loop:1,playlist:VID,rel:0},events:{onReady:()=>{ready=true;if(want)pl.playVideo()},onStateChange:e=>{if(e.data===1)st8(true);if(e.data===2||e.data===0)st8(false)}}})};
+window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('ytp',{width:'100%',height:'200',videoId:VID,playerVars:{playsinline:1,loop:1,playlist:VID,rel:0},events:{onReady:()=>{ready=true;pl.setVolume(vol);if(want)pl.playVideo()},onStateChange:e=>{if(e.data===1)st8(true);if(e.data===2||e.data===0)st8(false)}}})};
 {const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)}
 // 기기가 막아 소리가 안 나면 노래 자리로 데려가, 영상을 바로 누를 수 있게 함
 nt.addEventListener('click',()=>{const on=nt.classList.contains('p');want=!on;if(ready)on?pl.pauseVideo():pl.playVideo();
