@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>함기현/남성/32</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta property="og:type" content="website">
+<meta property="og:title" content="하얀 폰">
+<meta property="og:description" content="검게 물들어도">
+<meta property="og:url" content="https://easydestiny.github.io/Whitephone/">
+<meta property="og:image" content="https://easydestiny.github.io/Whitephone/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@200;300;500&family=Song+Myung&display=swap">
+<style>
+/* a white page that ink climbs: the hero is paper, everything after it is what the ink left */
+:root{color-scheme:dark;--ink:#09090b;--paper:#f6f4f7;--text:#e6e2e9;--soft:#a39dab;--line:#2d2a33;--lil:#c9b8dd;--gold:#d8ab45;--blood:#c23a4c;--d:"Song Myung","Nanum Myeongjo",serif;--h:"Hahmlet","Nanum Myeongjo",serif;--l:"Bodoni Moda",Georgia,serif}
+*{box-sizing:border-box;min-width:0}html{background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.95 "Gowun Batang","Nanum Myeongjo",serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+body.pre{overflow:hidden}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:400}ul{list-style:none}img{display:block;max-width:100%}b{font-weight:400;color:#fff;text-shadow:0 0 14px rgba(201,184,221,.55)}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+#intro{position:fixed;inset:0;z-index:50;background:#000;overflow:hidden;transition:opacity 1s}
+#intro.gone{opacity:0;pointer-events:none}
+#ecg{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1s}
+#vo{position:absolute;left:0;right:0;top:30%;padding:0 9vw;text-align:center;font:400 clamp(19px,5vw,30px)/1.8 var(--d);color:var(--paper);opacity:0;filter:blur(8px);transition:opacity .9s,filter .9s}
+#vo.on{opacity:1;filter:none}
+#hint{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:var(--soft);font:300 14px var(--h);transition:opacity .5s}
+#spl{position:absolute;left:50%;top:50%;width:min(132vw,680px);aspect-ratio:1;margin:0;transform:translate(-50%,-50%) scale(0);background:url(splat.webp) center/contain no-repeat}
+#spl.on{transform:translate(-50%,-50%) scale(1);transition:transform .32s cubic-bezier(.1,.9,.2,1)}
+#spl.full{transform:translate(-50%,-50%) scale(9);transition:transform 1.1s cubic-bezier(.7,0,.7,1)}
+#ttl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#0b0b0d;opacity:0;transition:opacity .5s}
+#ttl.on{opacity:1;transition-delay:.25s}#ttl strong{display:block;font:400 clamp(50px,14vw,84px)/1.15 var(--d);letter-spacing:.04em}#ttl span{font:400 clamp(15px,4vw,21px) var(--d);letter-spacing:.3em;margin-right:-.3em}
+#skip{position:absolute;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));min-height:44px;padding:0 20px;border:1px solid #6d6675;border-radius:99px;background:rgba(0,0,0,.6);font:300 14px var(--h)}
+
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;background:var(--paper);color:#111;overflow:hidden;text-align:center}
+.fr{position:absolute;inset:12px;border:1px solid rgba(17,17,20,.35);z-index:4;pointer-events:none;mix-blend-mode:difference;border-color:#8a8a8a}
+.fr::after{content:"";position:absolute;inset:4px;border:1px solid rgba(138,138,138,.45)}
+.top{position:relative;z-index:3;padding:46px 30px 0}.tag{font:300 13px var(--h);color:#5f5a66}
+h1{font:400 clamp(27px,7.6vw,54px)/1.35 var(--d);margin-top:14px}
+.q{font:400 clamp(16px,4vw,20px)/1.75 var(--d);color:#46414d;margin:10px auto 0;max-width:19em;text-wrap:balance}
+.fig{position:absolute;left:50%;top:235px;height:calc(100% - 200px);width:auto;max-width:none;transform:translateX(-50%);mix-blend-mode:multiply;transform-origin:50% 40%}
+.ink{position:absolute;left:0;right:0;bottom:-1px;height:min(55%,480px);background:url(ink.webp) center bottom/auto 100%;background-size:max(100%,1290px) 100%;z-index:2;transition:transform 2.4s cubic-bezier(.2,.7,.2,1) .2s}
+.pre .hero .ink{transform:translateY(100%)}
+.nm{position:absolute;left:0;right:0;bottom:36px;z-index:3;color:var(--paper)}
+.nm strong{display:block;font:400 clamp(58px,17vw,104px)/1.1 var(--d);letter-spacing:.06em;margin-right:-.06em}.nm span{font:300 17px var(--h);letter-spacing:.7em;margin-right:-.7em;color:var(--lil)}
+.pre .top>*,.pre .nm{opacity:0;transform:translateY(14px)}.top>*,.nm{transition:opacity 1.3s,transform 1.3s}.q{transition-delay:.35s}.nm{transition-delay:1.1s}
+
+main{position:relative;z-index:2;max-width:880px;margin:auto;padding:0 max(5vw,38px) 40px 22px}
+main>section{padding:72px 0 0}
+.agree{text-align:center;font-size:15px;color:var(--soft)}.agree>p:first-child{color:var(--text);font:300 17px var(--h)}.agree i{display:inline-block;width:1px;height:12px;background:#6d6675;margin:0 12px}
+.agree ul{margin:24px 0 14px}.sign em{font:400 25px/1 var(--d);color:#fff;border-bottom:1px solid #6d6675;padding:0 12px 5px;margin-left:6px}
+.sh{margin-bottom:28px}.sh h2{display:inline-block;position:relative;font:italic 400 clamp(40px,10vw,62px)/1.1 var(--l);color:var(--paper)}.sh p{font:300 15px var(--h);color:var(--lil);margin-top:4px}
+.gl::before,.gl::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}.gl::before{color:var(--blood)}.gl::after{color:var(--lil)}
+.zap::before{opacity:.9;animation:ga .42s steps(2,end)}.zap::after{opacity:.8;animation:gb .42s steps(2,end)}
+@keyframes ga{0%{clip-path:inset(8% 0 62% 0);transform:translateX(-4px)}50%{clip-path:inset(48% 0 24% 0);transform:translateX(-7px)}100%{clip-path:inset(78% 0 6% 0)}}
+@keyframes gb{0%{clip-path:inset(66% 0 12% 0);transform:translateX(4px)}50%{clip-path:inset(20% 0 60% 0);transform:translateX(7px)}100%{clip-path:inset(4% 0 86% 0)}}
+.lead-t{padding-bottom:34px}.lead-t h3{font:400 clamp(24px,6.2vw,34px)/1.5 var(--d);color:#fff;margin-bottom:14px}
+.tr{padding:28px 0;border-top:1px solid var(--line)}.tr h3{font:400 24px/1.4 var(--d);color:#fff;margin-bottom:10px}
+.cry{font:400 clamp(21px,5.6vw,30px)/1.6 var(--d);color:var(--blood);margin-bottom:12px}
+.look{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;align-items:center}
+#photo{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;background:var(--paper);overflow:hidden;box-shadow:0 0 0 9px var(--paper),0 0 0 10px #6d6675,0 22px 50px #000;transform:rotate(-1.2deg);margin:9px 0}
+#photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 50%}
+#photo .wh{object-position:50% 0;background:var(--paper);clip-path:circle(0 at var(--x,50%) var(--y,20%));transition:clip-path 1.5s cubic-bezier(.5,0,.2,1)}
+#photo[aria-pressed=true] .wh{clip-path:circle(150% at var(--x,50%) var(--y,20%))}
+.cap{text-align:center;font:300 14px var(--h);color:var(--lil);margin-top:24px}
+.lhs>div{display:grid;grid-template-columns:64px minmax(0,1fr);padding:24px 0;border-top:1px solid var(--line)}
+.lhs h3{font:italic 400 48px/1 var(--l);color:var(--paper)}.lhs .s h3{color:var(--blood)}
+.lhs li+li{margin-top:14px}.lhs li b,.it b{display:block;font:400 19px/1.5 var(--d);color:#fff}.lhs li span,.it span{color:#c6c0cc}
+.ft li{padding:9px 0;border-bottom:1px solid var(--line)}.ft span{color:var(--lil);margin-left:7px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:36px;margin-top:44px}.sm{font:300 15px var(--h);color:var(--lil);margin-bottom:10px}.it li+li{margin-top:16px}
+.post img{width:min(100%,460px);height:auto;margin:auto;box-shadow:0 0 60px rgba(201,184,221,.2)}
+.sum{padding:26px 0;border-block:1px solid var(--line);margin-bottom:56px}
+.story{max-width:37em}.story>p{margin-bottom:1.5em}.lead{display:block;font:400 clamp(25px,6.6vw,36px)/1.5 var(--d);margin-bottom:.2em}
+.story .line{font:400 20px/1.8 var(--d);color:var(--lil);text-align:center;margin:2em 0}
+.sep{display:flex;align-items:center;gap:16px;margin:40px 0}.sep i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#5d5767)}.sep i:last-child{transform:scaleX(-1)}
+.pw{width:17px;height:24px;fill:var(--paper)}
+.half{margin:52px 0;text-align:center}.half p{font:400 24px var(--d);color:#fff;margin-top:14px}
+.hv{position:relative;overflow:hidden;background:var(--ink);border:1px solid #4a4553;padding:.12em 0;font-size:clamp(96px,28vw,200px);line-height:1.15}
+.hv strong{position:relative;font:400 1em/1.15 var(--d);color:#fff;mix-blend-mode:difference}
+.hv u{position:absolute;inset:0 auto 0 0;width:0;background:#fff;transition:width 2.6s cubic-bezier(.4,0,.1,1) .3s}.half.in u{width:50%}
+.ox p{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.ox b{font:400 30px/1 var(--h)}
+footer{position:relative;margin-top:90px;padding:330px 24px 130px;background:linear-gradient(transparent 200px,var(--paper) 200px);color:#111;text-align:center;overflow:hidden}
+footer .up{top:199px;bottom:auto;height:210px;transform:scaleY(-1);background-size:max(100%,1000px) 210px}
+footer p{position:relative;z-index:3;font:400 clamp(23px,6vw,40px)/1.6 var(--d)}.pw.big{position:relative;z-index:3;width:74px;height:104px;fill:#fff;stroke:#111;stroke-width:9;margin:70px 0 26px}
+#rail{position:fixed;right:9px;top:50%;transform:translateY(-50%);width:16px;height:128px;z-index:6;opacity:0;transition:opacity .5s}#rail.on{opacity:1}
+#sq i{display:block;height:16px;background:#1d1b22;border-inline:1px solid #6d6675}#sq i:nth-child(odd){background:#d9d4de}#sq i:first-child{border-top:1px solid #6d6675}#sq i:last-child{border-bottom:1px solid #6d6675}
+#rail .pw{position:absolute;left:-3px;bottom:0;width:22px;height:31px;fill:#fff;stroke:#0b0b0d;stroke-width:16;transition:transform .7s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 0 5px rgba(255,255,255,.6))}
+#note{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:8;min-height:46px;padding:0 17px 0 14px;border-radius:99px;border:1px solid #8b8494;background:rgba(9,9,11,.88);color:#fff;font:300 14px var(--h)}#note span{margin-left:8px}
+#yt{position:fixed;left:14px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:8;width:min(280px,calc(100vw - 28px));background:#0e0d11;border:1px solid #6d6675;padding:44px 10px 10px;text-align:center;font:300 14px var(--h)}#yt[hidden]{display:none}
+#ytf{aspect-ratio:16/9;min-height:158px;width:100%}#ytf iframe{width:100%;height:100%;border:0;display:block}#yt a{display:block;padding:10px 0 2px;color:var(--lil)}#ytx{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;font-size:22px}
+.js .rv,.js .story>*,.js .sh{opacity:0;transform:translateX(-24px);transition:opacity 1s,transform 1.1s cubic-bezier(.2,.7,.2,1)}.js .in.in{opacity:1;transform:none}
+@media(max-width:700px){.look,.two{grid-template-columns:minmax(0,1fr)}.look>div{width:min(100%,290px);margin:auto}.lhs>div{grid-template-columns:52px minmax(0,1fr)}}
+@media(min-width:900px){.fig{left:70%;top:44px;height:calc(100% + 260px)}.top{padding:13vh 0 0 7vw;width:52%;text-align:left}.q{margin-left:0}.nm{left:max(7vw,130px);right:auto;bottom:40px;text-align:left}main{padding-inline:40px}#rail{right:26px;zoom:1.5}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .story>*,.js .sh{opacity:1;transform:none}}
+</style></head><body class="pre">
+<div id="intro"><canvas id="ecg" aria-hidden="true"></canvas><p id="vo"></p><p id="hint">화면을 누르면 시작합니다</p>
+<div id="spl" aria-hidden="true"></div><div id="ttl" aria-hidden="true"><span>검게 물들어도</span><strong>하얀 폰</strong></div>
+<button id="skip" type="button">건너뛰기</button></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div id="rail" aria-hidden="true"><div id="sq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><svg class="pw " viewBox="0 0 220 310" aria-hidden="true"><path d="M110 20a46 46 0 0 1 30 80h22v18h-20c3 56 14 92 40 124h12v24h14v36H12v-36h14v-24h12c26-32 37-68 40-124H58v-18h22a46 46 0 0 1 30-80z"/></svg></div>
+
+<section class="hero">
+<div class="fr" aria-hidden="true"></div>
+<div class="top"><p class="tag">#비밀프로필 #동의서</p><h1>[1점짜리 목숨의 값]</h1><p class="q">"…그 사람 몫까지 살려면, 저는 9점은 돼야 하거든요."</p></div>
+<img class="fig" src="white.webp" width="756" height="1344" alt="하얗게 센 머리에 금테 외알 안경을 쓴 함기현이 입가를 손으로 훔치며 울 듯한 얼굴로 앞을 보고 있다">
+<div class="ink" aria-hidden="true"></div>
+<div class="nm"><strong>함기현</strong><span>咸棋玄</span></div>
+</section>
+
+<main>
+<section class="agree rv"><p>32세<i></i>남성<i></i>187cm / 67kg</p>
+<ul><li>*개인의 일탈로 인한 모든 행위에 회사는 책임지지 않습니다.</li><li>*모든 개인의 선택에 회사의 책임은 없습니다.</li></ul><p class="sign">본인서명: <em>함기현</em></p></section>
+
+<section><header class="sh"><h2 class="gl" data-t="Gambit">Gambit</h2><p>성격</p></header>
+<div class="lead-t rv"><h3>저울질하는, 갚으려는, 스스로를 싸게 매기는</h3><p>누구에게나 다정하지만, 속으로는 모든 목숨에 값을 매기는 버릇이 있다. 그 저울에서 제 목숨은 늘 가장 싸다. 그래서 위험한 일엔 망설임 없이 먼저 손을 들기도 한다. 폰을 먼저 내주는 갬빗처럼.</p></div>
+<article class="tr rv"><h3>불안 (不安)</h3><p>철저하고 완벽해 보이는 것의 진짜 이유다. 두세 수 앞을 계산하는 건 영리해서가 아니라 예측하지 못한 순간이 두렵기 때문이다. 여유로워 보이는 관망은 사실 불안을 숨기기 위한 가장 철저한 위장이다.</p></article>
+<article class="tr rv"><h3>고집 (固執)</h3><p>검정 폰 말만 고른다. 이유를 물으면 그냥 웃고 넘긴다. 하지만 그건 유일하게 자기 색을 숨기지 않아도 되는 순간이기 때문이다.  보여주지 않고, 거짓말 하며, 능청스럽게 웃는 것— 전부 숨기는 일이다. 버려진 이유였던 색을 딱 한 곳에서만, 아무도 모르게 붙들고 있는 것이다.</p></article>
+<article class="tr rv"><h3>갈망 (渴望)</h3><p class="cry">살고싶어. 살고싶어. 인간으로….</p><p>제일 깊은 곳에 있어서 제일 안 보이는 감정이다. 인정받고 싶다 단 한 번이라도, 있는 그대로. 흰 머리가 아니라 검은 머리로. 능청스러운 얼굴이 아니라 진짜 얼굴로. 버려지지 않고 선택받고 싶다는 마음이 슬리데린의 야망처럼 보이는 것들 전부를 움직이고 있다. 체스판 끝까지 가려는 폰의 진짜 이유는— 퀸이 되고 싶어서가 아니라, 끝까지 살아남았다는 걸 보여주고 싶어서다.</p></article></section>
+
+<section><header class="sh"><h2 class="gl" data-t="Blanc">Blanc</h2><p>외관</p></header>
+<div class="look"><div class="rv"><button id="photo" type="button" aria-pressed="false" aria-label="사진을 눌러 머리색 바꾸기">
+<img src="black.webp" width="1000" height="962" alt="공개 프로필 속 검은 머리의 함기현"><img class="wh" src="white.webp" width="756" height="1344" alt="비밀 프로필 속 흰 머리의 함기현"></button>
+<p class="cap" id="cap" aria-live="polite">사진을 눌러 보세요</p></div>
+<p class="rv">뿌리부터 하얗게 센 흰 머리. 187cm에 67kg으로 키에 비해 마른 편이라 옷이 늘 조금 헐렁하게 남는다. 몸 곳곳에 피어싱이 많고, 언제나 목까지 올라오는 목티를 입어 가슴 한가운데 세로로 길게 남은 수술 자국을 가린다. 기해석이 퍼진 뒤로 손끝에는 좀처럼 핏기가 돌지 않는다. 그 밖의 생김새는 공프 외관 그림과 같다.</p></div></section>
+
+<section><header class="sh"><h2 class="gl" data-t="Tempo">Tempo</h2><p>L / H / S</p></header>
+<div class="lhs"><div class="rv"><h3>L</h3><ul><li><b>체스</b><span>당연하지만, 특히 수비 엔드게임 국면을 좋아한다.</span></li><li><b>조용한 새벽</b><span>혼자 있을 때 다른 모습이 나오는 시간, 무용을 한다.</span></li><li><b>하얀 튤립</b><span>본인도 모르게 자꾸 눈이 가는 꽃이라고. 불교를 좋아해서도 맞다.</span></li></ul></div>
+<div class="rv"><h3>H</h3><ul><li><b>예측 불가능한 사람</b><span>계산이 안 되는 상대가 제일 불편한 것이다.</span></li><li><b>서두르는 것</b><span>급하게 움직이는 상황 자체가 스트레스!</span></li><li><b>피</b><span>보기만 해도 손끝부터 하얗게 식는다. 소독약 냄새도 마찬가지다.</span></li></ul></div>
+<div class="rv s"><h3>S</h3><ul><li><b>가슴의 세로 수술 자국</b><span>누가 그 근처에 손을 대면 저도 모르게 몸을 뒤로 뺀다.</span></li></ul></div></div></section>
+
+<section><header class="sh"><h2 class="gl" data-t="Notation">Notation</h2><p>특징</p></header>
+<ul class="ft rv"><li>생일 : 7월 20일</li><li>혈액형 : AB형</li><li>주성분 : 기해석, 50%</li><li>피어싱이 많다<span>(자해의일종)</span></li><li>생각보다 잠이 많다<span>(회피의일종)</span></li><li>왼손잡이<span>(본인은 스트레스)</span></li><li>과자 취향은 짠 것<span>(스트레스 해소용)</span></li><li>신발 매듭은 이중<span>(단단하게)</span></li><li>기독교<span>(할머니께는 말을 못한다. 자신은 꼭 지옥에 갈 것 같기에.)</span></li></ul>
+<div class="two"><div class="rv"><h3 class="sm">선관</h3><p>없음</p></div>
+<div class="rv"><h3 class="sm">소지품</h3><ul class="it"><li><b>하얀 체스 폰 하나</b><span>퇴원하던 날 옆 침대 할아버지에게 받은 것</span></li><li><b>휴대용 손 소독제</b></li><li><b>할머니가 절에서 받아 와 병실 머리맡에 걸어 두었던 부적 주머니.</b><span>안에 작은 은 알갱이 하나가 들어 있다. 할머니는 "이걸 입에 물고 다시 태어난 셈 치렴”이라고 했다.</span></li></ul></div></div></section>
+
+<section class="post rv"><img src="poster.webp" width="1000" height="1414" loading="lazy" alt="하얀 체스판 위로 검은 잉크가 번지고 '하얀 폰 검게 물들어도'라고 적힌 포스터"></section>
+
+<section id="end"><header class="sh"><h2 class="gl" data-t="Endgame">Endgame</h2><p>비밀 설정</p></header>
+<div class="sum rv"><h3 class="sm">요약</h3><p><b>함기현은 </b>스무 살에 심장이 망가져 뇌사 기증자의 심장으로 살아났다. 자신을 남의 목숨으로 9점이 된 1점짜리 폰이라 여기며 그 값을 갚으려 의사가 되었다. 할머니 몰래 기독교를 믿으며 모든 것을 신이 준 벌로 여긴다. 32살 봄, 이식받은 심장의 혈관이 좁아져 <b>시한부 판정</b>을 받는다. 또한 이식받은 <b>심장을 따라 번진 기해석이 몸의 50%를 차지해 인간이 아니라는 판정까지 받고, 머리도 하얗게 셌다. 면허와 체스 레이팅까지 빼앗긴 그는 화가 난 나머지 회사에 지원한다. 남은 인생, 아니 인생도 아닌거. 어떻게 살라는 거야?</b></p></div>
+<div class="story" id="story"><p><b class="lead">스무 살 겨울,</b> 함기현은 감기인 줄 알았던 열 끝에 쓰러졌다. 바이러스가 심장 근육을 난도질하여 망가뜨렸다는 진단이 나왔고, 기계에 매달린 채 스물한 살 생일을 병실에서 맞았다.</p>
+<p>매일 피를 뽑고, 매일 주삿바늘이 들어왔다. 팔을 꽉 조이는 고무줄, 코를 찌르는 소독약 냄새, 가느다란 관을 타고 검붉게 차오르는 피. 그 모든 게 아침마다 똑같은 순서로 찾아왔다. 피를 보면 소름 끼쳐 하며 거의 실신까지 가는 버릇은 그때 생긴 것이다. 늘 피를 뽑는 날은 매일매일이 지옥인 하루하루였으니까. 지금도 소독약 냄새만 맡으면 손끝부터 하얗게 식는다.</p>
+<p>그렇게 할머니는 매일 새벽 병원 앞 작은 절에 가서 염불을 외고, 돌아와서는 손주 머리맡에서 다시 외웠다. 함기현은 그 소리를 따라 하다 잠드는 게 버릇이 되었다. 피 뽑는 시간이 오면 눈을 질끈 감고 속으로 염불을 셌다. 나무아미타불을 몇 번 외면 바늘이 빠지는지, 그게 스무 살 함기현이 병실에서 처음 배운 셈이었다. 사실은 자신이 기독교지만.</p>
+<div class="sep" aria-hidden="true"><i></i><svg class="pw w" viewBox="0 0 220 310" aria-hidden="true"><path d="M110 20a46 46 0 0 1 30 80h22v18h-20c3 56 14 92 40 124h12v24h14v36H12v-36h14v-24h12c26-32 37-68 40-124H58v-18h22a46 46 0 0 1 30-80z"/></svg><i></i></div>
+<p>어느 날 밤, 함기현의 심장이 나타났다! 우리나라에서는 뇌사 기증자가 누구인지 받는 쪽에 알려 주지 않는다. 그가 아는 건 그날 어딘가에서 누군가의 시간이 멈췄고, 그 덕에 자기 시간이 다시 흐를 수 있게 되었다는 것뿐이다.</p>
+<div class="sep" aria-hidden="true"><i></i><svg class="pw w" viewBox="0 0 220 310" aria-hidden="true"><path d="M110 20a46 46 0 0 1 30 80h22v18h-20c3 56 14 92 40 124h12v24h14v36H12v-36h14v-24h12c26-32 37-68 40-124H58v-18h22a46 46 0 0 1 30-80z"/></svg><i></i></div>
+<p>…퇴원하던 날, 병원 휴게실에서 오랜만에 다시 체스판 앞에 앉았다. 어릴 적 곧잘 두다가 손을 놓았던 체스였다. 그날 옆 침대 할아버지가 들려준 폰 이야기는 이상하게 오래 남았다. 가장 값이 싼 말, 1점. 가장 먼저 내주는 말. 하지만 끝줄까지 살아서 닿으면 퀸이 된다. 할아버지는 하얀 폰 하나를 함기현의 손에 쥐여 주고 "너도 끝까지 가라" 했다. 그 폰은 의사가 된 지금도 주머니에 있다.</p>
+<p>그 뒤로 함기현은 제 목숨을 그렇게 셈한다. 원래는 1점이었는데 남의 목숨을 받아 승진한 말. 그러니 그 값만큼 살아야 한다고. 의대를 고집하는 것도, 피만 보면 쓰러지면서 끝내 포기하지 않는 것도 그 때문이다. 누군가를 살려야 빚이 갚아질 것 같아서. 지금도 새벽마다 외는 염불의 절반은 할머니를 위해서, 나머지 절반은 얼굴도 모르는 그 사람을 위해서다.</p>
+<div class="sep" aria-hidden="true"><i></i><svg class="pw w" viewBox="0 0 220 310" aria-hidden="true"><path d="M110 20a46 46 0 0 1 30 80h22v18h-20c3 56 14 92 40 124h12v24h14v36H12v-36h14v-24h12c26-32 37-68 40-124H58v-18h22a46 46 0 0 1 30-80z"/></svg><i></i></div>
+<p>함기현은 할머니 몰래 성당에 다녔다. 언제부터였는지는 그도 정확히 기억하지 못한다. 다만 남의 심장으로 살아남은 사람에게는 용서를 빌 상대가 필요했고, 부처님은 너무 자비로워서 벌을 주지 않을 것 같았다. 그래서 그는 모든 것을 신이 준 벌이라 믿었다. 망가진 심장도, 피만 보면 식어 버리는 손끝도, 남의 시간을 빼앗아 산 값이니 언젠가 반드시 치러야 한다고. 그런데도 채혈실 앞에서는 여전히 나무아미타불을 센다. 그건 믿음이 아니라 할머니가 처음 가르쳐 준 셈이라서, 차마 버릴 수가 없었다. 할머니에게는 끝내 말하지 못했다. 평생 자신을 위해 외어 온 그 기도가 닿지 않았다고 믿는다는 것을, 그 앞에서 어떻게 말할 수 있겠는가.</p>
+<p>그래서 함기현은 모든 사람들에게 다정하게, …아니. 다정하고 싶었다. 그러하였다. 다만 그 다정함 밑에는 늘 같은 계산이 깔려 있다. 이 판에서 가장 먼저 내줘도 되는 말은 나라는 것. …그래서 늘 이럴 수밖에 없다는 것. 이렇게 하면 1점이라도 더 얻을 수 있게 될 거라는 것!</p>
+<p class="line">목티까지 입는 것은 세로로 길게 남은 수술 자국을 가리려는 것이다.</p><div class="sep" aria-hidden="true"><i></i><svg class="pw w" viewBox="0 0 220 310" aria-hidden="true"><path d="M110 20a46 46 0 0 1 30 80h22v18h-20c3 56 14 92 40 124h12v24h14v36H12v-36h14v-24h12c26-32 37-68 40-124H58v-18h22a46 46 0 0 1 30-80z"/></svg><i></i></div>
+<p><b class="lead">이후 32살 봄, 정기 검진 날이었다.</b> 함기현은 의사답지 않게 언제나처럼 채혈실 앞에서 눈을 질끈 감고 나무아미타불을 셌다. 바늘이 빠지기까지 서른두 번.  훨씬 빨라졌다고, 혼자 조금 웃어버렸다.</p>
+<p>진료실에서 의사는 오래 말이 없었다. 화면 속 흑백 사진을 한참 들여다보다가, 이식받은 심장의 혈관이 조금씩 좁아지고 있다고 했다. 남의 심장은 결국 몸이 끝까지 제 것으로 받아들이지 못하는 경우가 있다고. 약을 바꿔 보겠지만, 언제까지 버틸지는 장담할 수 없다고. 그리고 하나 더. 결과지 맨 아래에는 처음 보는 수치가 하나 적혀 있었다. </p><div class="half" id="half"><div class="hv" aria-hidden="true"><u></u><strong>50%</strong></div><p>기해석 50%.</p></div><p>이식받은 심장을 따라 번진 기해석이 이제 몸의 절반을 차지하고 있으니, 규정상 더는 인간으로 분류할 수 없다고. 하하. 그래, 어쩐지 제 몸이 제 몸 같지 않더라니.</p>
+<p>함기현은 고개를 끄덕였다. 그리고 또 제 몸이 자신의 몸이 아니라는 놀라지 않은 척하는 데에는 익숙했다. 다만 진료실을 나와 복도 의자에 앉았을 때, 주머니 속 하얀 폰을 쥔 손이 멈추지 않고 떨렸다. 무서운 건 제가 죽는다는 사실이 아니었다. 이 안에서 뛰는 건 이름 모를 누군가의 시간인데, 그 시간이 이번엔 제 가슴 속에서 두 번째로 멈추게 된다는 것. 끝줄까지 데려가겠다고 약속한 말을, 판 한가운데서 잃게 된다는 것. …사실 죽는다는 것도 무서웠다. 너무나도 무서웠다.</p>
+<p>아, 그 봄이 다 가기도 전에 머리카락이 뿌리부터 하얗게 셌다. 기해석이 몸에 스며들수록 검은 머리는 한 올씩 빛을 잃었고, 거울 속에는 점점 남의 얼굴 같은 사람이 서 있었다. 사람들은 멋을 냈느냐고 묻거나 고생을 많이 했나 보다고 했다. 하지만 마음고생 탓이 아니었다. 의사는 기해석이 번진 몸에서 흔히 나타나는 증상이라고 했다. 함기현은 그 흰색이 제 몸에서 인간이 빠져나간 자리만큼의 색이라는 것을 알았다. <b>제 심장은 얼마 남지 않았다는 것. </b></p>
+<p>그 뒤로 새벽 염불이 조금 길어졌다. 할머니를 위한 몫, 그 사람을 위한 몫, 그리고 이제는 아직 뛰고 있는 이 심장을 위한 몫. …그리고, 그리고…어쩌면, 더 나은 몫을 찾기 위해.</p></div></section>
+
+<section class="ox rv"><p><span>퍼스트블러드(퍼블/첫킬)</span><b>×</b></p><p><span>캐릭터의 비밀 설정이 스진, 또는 조사때 간접적, 직접적으로 언급되는것</span><b>○</b></p></section>
+</main>
+<footer><div class="ink up" aria-hidden="true"></div><svg class="pw big" viewBox="0 0 220 310" aria-hidden="true"><path d="M110 20a46 46 0 0 1 30 80h22v18h-20c3 56 14 92 40 124h12v24h14v36H12v-36h14v-24h12c26-32 37-68 40-124H58v-18h22a46 46 0 0 1 30-80z"/></svg><p>[“끝줄까지 가 봐야, 제가 몇 점짜리였는지 알 수 있잖아요.”]</p></footer>
+
+<div id="yt" hidden><button id="ytx" type="button" aria-label="테마곡 닫기">×</button><div id="ytf"></div><a href="https://youtu.be/IucE9pIl23U" target="_blank" rel="noopener">유튜브에서 듣기</a></div>
+<button id="note" type="button" aria-expanded="false" aria-label="테마곡 Welcome to the Theater 열기">♙<span>테마곡</span></button>
+<script>{
+const $=i=>document.getElementById(i),B=document.body,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+B.classList.add('js');
+const intro=$('intro');let live=true;
+const enter=()=>{if(!live)return;live=false;B.classList.remove('pre');intro.classList.add('gone');scrollTo(0,0);setTimeout(()=>intro.remove(),1100);watch()};
+// 심전도: 뛰다가, 멈추고, 다른 심장으로 다시 뛴다
+if(still){live=true;enter()}else{
+const c=$('ecg'),g=c.getContext('2d'),vo=$('vo');let W,H;
+const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0)};size();addEventListener('resize',size);
+let ac,buf,beats=[],gap=1.1,next=.6,run=false,flat=false,started=false,T0=performance.now(),last=0,px=null,py;const now=()=>(performance.now()-T0)/1000;
+const tone=(d,v)=>{if(!ac)return;const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;o.frequency.value=940;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.01);a.gain.setValueAtTime(v,t+d-.03);a.gain.linearRampToValueAtTime(0,t+d);o.connect(a).connect(ac.destination);o.start();o.stop(t+d)};
+const beat=()=>{beats.push(now());if(ac&&buf){const s=ac.createBufferSource();s.buffer=buf;s.connect(ac.destination);s.start()}tone(.09,.05)};
+const wave=d=>d<0||d>.42?0:d<.03?-.2*d/.03:d<.07?-.2+1.2*(d-.03)/.04:d<.11?1-1.4*(d-.07)/.04:d<.14?-.4+.4*(d-.11)/.03:d>.22?.2*Math.sin((d-.22)/.2*Math.PI):0;
+const y=t=>{let v=0;for(let i=beats.length-1;i>=0&&t-beats[i]<.5;i--)v+=wave(t-beats[i]);return H*.56-v*Math.min(H*.17,110)};
+const draw=()=>{if(!live)return;const t=now();
+if(run&&!flat&&t>=next){beat();next=t+gap}
+const n=Math.max(1,Math.ceil((t-last)*200));g.lineWidth=1.5;g.strokeStyle='#e9e4ee';g.shadowColor='#c9b8dd';
+for(let k=1;k<=n;k++){const u=last+(t-last)*k/n,x=u%3.4/3.4*W,q=y(u);if(px===null||x<px){px=x;py=q;continue}g.shadowBlur=0;g.fillStyle='#000';g.fillRect(x+1,0,26,H);g.shadowBlur=7;g.beginPath();g.moveTo(px,py);g.lineTo(x,q);g.stroke();px=x;py=q}
+last=t;requestAnimationFrame(draw)};requestAnimationFrame(draw);
+const W8=ms=>new Promise(r=>setTimeout(r,ms));
+const say=async(s,ms)=>{vo.textContent=s;await W8(60);vo.classList.add('on');await W8(ms);vo.classList.remove('on');await W8(900)};
+vo.textContent='나무아미타불을 몇 번 외면 바늘이 빠지는지,';vo.classList.add('on');
+const go=async()=>{if(started)return;started=true;$('hint').style.opacity=0;clearTimeout(auto);
+try{ac=new(window.AudioContext||webkitAudioContext)();ac.resume();fetch('beat.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b,d=>buf=d,()=>{})).catch(()=>{})}catch(e){}
+vo.classList.remove('on');await W8(900);next=now();run=true;
+await say('…그 사람 몫까지 살려면,',2100);if(!live)return;gap=.72;
+await say('저는 9점은 돼야 하거든요.',2300);if(!live)return;gap=.4;
+await say('살고싶어. 살고싶어. 인간으로….',2300);if(!live)return;
+flat=true;tone(2.2,.045);await W8(2700);if(!live)return;
+beat();$('spl').classList.add('on');$('ttl').classList.add('on');c.style.opacity=0;await W8(1100);if(!live)return;beat();await W8(1100);if(!live)return;beat();
+await W8(500);$('ttl').classList.remove('on');$('spl').classList.add('full');await W8(1050);enter();setTimeout(()=>ac&&ac.close(),900)};
+const auto=setTimeout(go,9000);intro.addEventListener('click',go);
+$('skip').addEventListener('click',e=>{e.stopPropagation();clearTimeout(auto);started=true;if(ac)ac.close();enter()});
+}
+// 들어오는 글
+function watch(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);const z=e.target.querySelector('.gl');if(z)setTimeout(()=>zap(z),500)}}),{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+document.querySelectorAll('.rv,.story>*,.sh').forEach(e=>io.observe(e))}
+const zap=e=>{if(still)return;e.classList.add('zap');setTimeout(()=>e.classList.remove('zap'),430)};
+if(!still)setInterval(()=>{const v=[...document.querySelectorAll('.gl')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});if(v.length)zap(v[Math.random()*v.length|0])},2800);
+// 읽은 만큼 끝줄로 가는 폰
+const rail=$('rail'),st=$('story'),pn=rail.querySelector('svg');
+const mv=()=>{const r=st.getBoundingClientRect(),m=innerHeight*.6,p=(m-r.top)/r.height;rail.classList.toggle('on',p>0&&r.bottom>innerHeight*.25);const k=Math.max(1,Math.min(7,1+Math.floor(p*6.2)));pn.style.transform=`translateY(${-16*k}px)`};
+addEventListener('scroll',mv,{passive:true});addEventListener('resize',mv);mv();
+// 검은 머리에서 흰 머리로
+const ph=$('photo');ph.addEventListener('click',e=>{const r=ph.getBoundingClientRect();if(e.detail){ph.style.setProperty('--x',(e.clientX-r.left)/r.width*100+'%');ph.style.setProperty('--y',(e.clientY-r.top)/r.height*100+'%')}
+const on=ph.getAttribute('aria-pressed')!=='true';ph.setAttribute('aria-pressed',on);$('cap').textContent=on?'비밀 프로필 속 모습':'공개 프로필 속 모습'});
+// 테마곡
+const yt=$('yt'),nt=$('note'),shut=()=>{yt.hidden=true;$('ytf').innerHTML='';nt.setAttribute('aria-expanded',false)};
+nt.addEventListener('click',()=>{if(!yt.hidden)return shut();yt.hidden=false;nt.setAttribute('aria-expanded',true);$('ytf').innerHTML='<iframe src="https://www.youtube.com/embed/IucE9pIl23U?autoplay=1&playsinline=1&loop=1&playlist=IucE9pIl23U" title="테마곡" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>'});
+$('ytx').addEventListener('click',shut);
+// 재
+if(!still){const c=$('dust'),x=c.getContext('2d');let W,H,ps=[];const sz=()=>{const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);ps=Array.from({length:Math.min(90,W*H/9000|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*1.6,v:.06+Math.random()*.25,a:Math.random()*6}))};sz();addEventListener('resize',sz);
+const d=()=>{x.clearRect(0,0,W,H);x.fillStyle='#c9b8dd';for(const p of ps){x.globalAlpha=.12+.45*Math.abs(Math.sin(p.a));x.beginPath();x.arc(p.x+Math.sin(p.a)*6,p.y,p.r,0,7);x.fill();p.y-=p.v;p.a+=.008;if(p.y<-5)p.y=H+5}requestAnimationFrame(d)};d()}
+}
+</script></body></html>
