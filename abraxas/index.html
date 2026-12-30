@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>꿰맨 알 ABRAXAS</title>
+<title>해인에게</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta property="og:title" content="꿰맨 알">
-<meta property="og:description" content="실밥 다섯 땀, 다섯 개의 말">
+<meta property="og:title" content="해인에게">
+<meta property="og:description" content="끝줄까지 다섯 칸">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Hahmlet:wght@200;300;500&family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap" rel="stylesheet">
 <style>
 /* VOICE hushed, clinical, merciful in the wrong direction
-   IDEA a black egg stitched shut with five surgical knots: each right word cuts one stitch
-   PICTURE the egg hangs over a fallen chessboard; when the last stitch goes, a figure opens its arms
+   IDEA one file of a chessboard, e3 to e8: each right word moves the white pawn a square
+   PICTURE the file stands over a fallen board; at the last rank a figure opens its arms
    COLOUR graphite and ash, one thread of wound red
    TYPE Bodoni Moda for Latin, Song Myung for display, Gowun Batang for text */
 :root{color-scheme:dark;--bg:#0b0b0c;--ink:#e9e7e6;--soft:#9a9694;--line:#2e2c2c;--thread:#b3263a;--ash:#cfcac6}
@@ -45,17 +45,17 @@ header::after{content:"";position:absolute;inset:0;background:linear-gradient(rg
 .call{margin:0;font:400 15px "Gowun Batang",serif;color:var(--soft)}
 h1{margin:16px 0 0;font:400 clamp(36px,10vw,60px)/1.15 "Song Myung",serif;letter-spacing:.06em}
 .abx{margin:4px 0 0;font:400 clamp(15px,4vw,19px) "Bodoni Moda",serif;letter-spacing:.6em;color:var(--ash);padding-left:.6em}
-.eggwrap{margin:26px auto 0;width:min(78vw,300px)}
-#egg{width:100%;height:auto;display:block;overflow:visible}
-#egg .st{cursor:pointer}
-#egg .st line{stroke:#d8d2cc;stroke-width:3.2;stroke-linecap:round;transition:all .9s cubic-bezier(.6,0,.2,1)}
-#egg .st.next line{stroke:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
-#egg .st.cut line{stroke:var(--thread)}
-#egg .st.cut .a{transform:translate(-7px,-5px) rotate(-14deg)}
-#egg .st.cut .b{transform:translate(7px,5px) rotate(14deg)}
-#egg .st line{transform-box:fill-box;transform-origin:center}
-#egg .seam{stroke:#000;stroke-width:2.2;fill:none}
-#egg .glow{stroke:var(--thread);stroke-width:2.4;fill:none;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.2s ease;filter:drop-shadow(0 0 5px rgba(179,38,58,.9))}
+.file{margin:28px auto 0;display:grid;grid-template-columns:28px 64px;gap:0;width:max-content}
+.file .rk{display:flex;align-items:center;justify-content:center;font:400 13px "Bodoni Moda",serif;color:var(--soft)}
+.file .sq{width:64px;height:64px;display:flex;align-items:center;justify-content:center;border:0;padding:0;cursor:pointer;position:relative;font:inherit;color:inherit}
+.file .sq:nth-of-type(odd){background:rgba(207,202,198,.82)}
+.file .sq:nth-of-type(even){background:rgba(40,38,38,.85)}
+.file .sq.done::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--thread);opacity:.85}
+.file .sq.next{box-shadow:inset 0 0 0 2px var(--thread)}
+.file .sq.goal{background:repeating-linear-gradient(45deg,rgba(207,202,198,.82) 0 6px,rgba(179,38,58,.35) 6px 12px)}
+#pawn{position:absolute;left:28px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:46px;line-height:1;color:#fff;-webkit-text-stroke:1.4px #111;paint-order:stroke;text-shadow:0 4px 10px rgba(0,0,0,.6);transition:top 1.1s cubic-bezier(.6,0,.2,1);pointer-events:none}
+.filewrap{position:relative;width:max-content;margin:0 auto}
+.file-cap{margin:10px 0 0;font:italic 400 13px "Bodoni Moda",serif;color:var(--soft);letter-spacing:.1em}
 .guide{margin:22px auto 0;max-width:30em;color:var(--soft);font-size:14px}
 .count{margin:8px 0 0;font:300 13px "Hahmlet",serif;letter-spacing:.2em;color:var(--ash)}
 
@@ -66,7 +66,7 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:10px max(
 .lh h2{margin:0;font:400 clamp(24px,6vw,30px)/1.2 "Song Myung",serif}
 .lh .lat{margin-left:auto;color:var(--soft);font-size:15px}
 .hint{margin:14px 0 0;color:var(--soft);font-size:15px}
-.hint::before{content:"✂ ";color:var(--thread)}
+.hint::before{content:"♙ ";color:var(--thread)}
 form{display:flex;gap:12px;margin-top:14px;align-items:center}
 input{flex:1 1 200px;min-height:46px;padding:8px 2px;border:0;border-bottom:1px solid #6d6866;border-radius:0;background:transparent;color:var(--ink);font:inherit;font-size:16px}
 input:focus{outline:none;border-bottom-color:var(--thread)}
@@ -112,142 +112,126 @@ footer a{color:#777}
 <button id="bgm" type="button" aria-label="배경 음악 켜기" hidden>♪</button>
 
 <header>
- <p class="call">"벌받아야 마땅합니다. 그러니 당신들은… 인간이지 마세요."</p>
- <h1>꿰맨 알</h1>
- <p class="abx">ABRAXAS</p>
- <div class="eggwrap"><svg id="egg" viewBox="0 0 300 380" role="img" aria-label="다섯 땀으로 꿰맨 검은 알"></svg></div>
- <p class="guide">실밥을 누르고 맞는 말을 넣으면 한 땀씩 끊어집니다. 위의 땀부터 차례로 끊을 수 있어요.</p>
+ <p class="call">"…그 사람 몫까지 살려면, 저는 9점은 돼야 하거든요."</p>
+ <h1>해인에게</h1>
+ <p class="abx">TO HAEIN</p>
+ <div class="filewrap"><div class="file" id="file"></div><div id="pawn" aria-hidden="true">♙</div></div>
+ <p class="file-cap">e3 → e8. 끝줄까지 다섯 칸.</p>
+ <p class="guide">칸을 누르고 맞는 말을 넣으면 하얀 폰이 한 칸씩 올라갑니다. 앞의 칸을 지나야 다음 칸으로 갈 수 있어요.</p>
  <p class="count" id="count"></p>
 </header>
 
 <main>
  <section class="layer" data-i="0" id="st-1">
-  <div class="lh"><span class="no">I</span><h2>죽은 이름</h2><span class="lat">Nomen</span></div>
+  <div class="lh"><span class="no">e4</span><h2>죽은 이름</h2><span class="lat">Nomen</span></div>
   <div class="gate">
    <p class="hint">스무 살, 병실에 두고 나온 것</p>
-   <form><input aria-label="첫째 땀의 말" autocomplete="off" placeholder="말을 넣어 주세요"><button>끊기</button></form>
+   <form><input aria-label="1번째 칸의 말" autocomplete="off" placeholder="말을 넣어 주세요"><button>두기</button></form>
    <p class="msg" aria-live="polite"></p>
   </div>
   <div class="body">
    <h3>함해인 咸海印</h3>
-   <p>바다에 온 세상이 도장처럼 비친다는 이름. 할머니가 절에서 받아 왔다던 그 이름은, 스무 살 겨울 병실에서 죽었다. 동생 해원이 마지막으로 들은 소식은 형이 오늘 밤을 넘기기 어렵다는 말이었고, 그날 밤 심장이 왔다.</p>
-   <p>살아서 병원 문을 나선 사람은 집으로 돌아가지 않았다. 이식 수술비, 평생 먹어야 할 면역억제제 값. 그 빚을 열두 살 동생의 어깨에 얹고 싶지 않아서, 이름을 바꾸고, 머리를 물들이고, 도망쳤다.</p>
-   <p>그래서 해원에게 형은 지금도 죽은 사람이다. 그리고 그는 그 편이 낫다고 믿는다.</p>
-   <p class="q">죽은 사람은, 용서받을 필요가 없으니까요.</p>
+   <p>바다에 온 세상이 도장처럼 비친다는 이름. 할머니가 절에서 받아 왔다던 그 이름은, 스무 살 겨울 병실에 남겨졌다. 동생 해원이 마지막으로 들은 소식은 형이 오늘 밤을 넘기기 어렵다는 말이었고, 그날 밤 심장이 왔다.</p>
+   <p>살아서 병원 문을 나선 사람은 집으로 돌아가지 않았다. 이식 수술비, 평생 먹어야 할 면역억제제 값. 그 빚을 열두 살 동생의 어깨에 얹고 싶지 않아서, 이름을 바꾸고, 머리를 물들이고, 도망쳤다. 병원 문을 나선 사람은 바둑판 위의 검은 돌, 함기현이었다.</p>
+   <p>그래서 해원에게 형은 지금도 이식 전에 죽은 사람이다. 정말 돈 때문이었는지, 속죄를 하고 싶었던 건지, 그는 아직도 모른다.</p>
+   <p class="q">참 못된 형이다.</p>
   </div>
  </section>
-
  <section class="layer" data-i="1" id="st-2">
-  <div class="lh"><span class="no">II</span><h2>표식</h2><span class="lat">Signum</span></div>
+  <div class="lh"><span class="no">e5</span><h2>남의 심장</h2><span class="lat">Cor</span></div>
+  <div class="gate">
+   <p class="hint">스무 살 겨울, 그의 가슴에 들어온 것</p>
+   <form><input aria-label="2번째 칸의 말" autocomplete="off" placeholder="말을 넣어 주세요"><button>두기</button></form>
+   <p class="msg" aria-live="polite"></p>
+  </div>
+  <div class="body">
+   <h3>심장 이식</h3>
+   <p>감기인 줄 알았던 열 끝에 쓰러졌고, 바이러스가 심장 근육을 망가뜨렸다. 기계에 매달린 채 스물한 살 생일을 병실에서 맞았다. 매일 아침 피를 뽑을 때마다 그는 눈을 감고 할머니가 가르쳐 준 나무아미타불을 셌다. 피만 보면 손끝부터 하얗게 식는 버릇도 그때 생겼다.</p>
+   <p>어느 날 밤, 이름도 얼굴도 모르는 뇌사 기증자의 심장이 그의 가슴에 들어왔다. 퇴원하던 날 옆 침대 할아버지가 하얀 폰 하나를 쥐여 주며 말했다. 가장 값싼 말, 1점. 그래도 끝줄에 닿으면 퀸이 된다고. 남의 목숨을 받아 9점이 된 그는, 그 값을 갚으려 끝내 의사가 되었다.</p>
+   <p>그리고 서른두 살 봄. 이식받은 심장의 혈관이 조금씩 좁아지고 있다고 했다. 언제까지 버틸지는 아무도 장담하지 못했다.</p>
+   <p class="q">남의 심장은, 끝내 내 것이 되지 못했구나.</p>
+  </div>
+ </section>
+ <section class="layer" data-i="2" id="st-3">
+  <div class="lh"><span class="no">e6</span><h2>표식</h2><span class="lat">Signum</span></div>
   <div class="gate">
    <p class="hint">심장을 따라 번져, 몸의 절반을 차지한 것</p>
-   <form><input aria-label="둘째 땀의 말" autocomplete="off" placeholder="말을 넣어 주세요"><button>끊기</button></form>
+   <form><input aria-label="3번째 칸의 말" autocomplete="off" placeholder="말을 넣어 주세요"><button>두기</button></form>
    <p class="msg" aria-live="polite"></p>
   </div>
   <div class="body">
    <h3>기해석 50%</h3>
-   <p>판정서 맨 아래 적힌 숫자 하나가 그를 사람의 칸에서 지웠다. 면허도, 레이팅도 함께 지워졌다. 그 봄이 다 가기 전에 머리카락은 뿌리부터 하얗게 셌고, 오른쪽 눈동자는 핏빛으로 물들었다.</p>
-   <p>그는 거울 앞에서 카인을 떠올렸다. 이마에 표식이 찍힌 사람. 누군가는 그것을 남다른 이의 표시라 고쳐 읽었지만, 그는 그 해석을 믿지 않았다.</p>
-   <p>표식은 표식이다. 이마에 찍힌 것은 벌이고, 벌은 지워서는 안 된다. 그래서 흑의 편에 선 날부터 그는 염색을 그만두었다.</p>
-   <p class="q">흰 머리를 감추지 않는 건, 제가 벌받은 사람이라는 걸 잊지 않으려고요.</p>
+   <p>같은 날 받은 결과지 맨 아래에는 처음 보는 숫자가 적혀 있었다. 기해석 50%. 규정상 그는 더 이상 인간으로 분류될 수 없었고, 판정서 한 장에 의사 면허도 체스 선수 등록도 지워졌다.</p>
+   <p>기해석이 퍼질수록, 심장이 점점 굳을수록 몸의 색소가 빠져나갔다. 머리카락은 뿌리부터 하얗게 셌고, 오른쪽 눈동자는 알비노처럼 핏빛으로 물들었다. 기침 끝에는 피가 섞여 나와, 손등으로 입가를 훔치는 버릇이 생겼다.</p>
+   <p>거울 속 흰 머리를 보며 그는 카인을 떠올렸다. 이마에 표식이 찍힌 사람. 그 흰색이 제 몸에서 인간이 빠져나간 자리만큼의 색이라는 것을, 그는 알았다.</p>
+   <p class="q">그리고 나도, 끝내 사람이 되지 못했구나.</p>
   </div>
  </section>
-
- <section class="layer" data-i="2" id="st-3">
-  <div class="lh"><span class="no">III</span><h2>덮어 둔 책</h2><span class="lat">Liber</span></div>
+ <section class="layer" data-i="3" id="st-4">
+  <div class="lh"><span class="no">e7</span><h2>버리지 못한 책</h2><span class="lat">Liber</span></div>
   <div class="gate">
-   <p class="hint">퇴원하던 날, 하얀 폰과 함께 손에 쥐여진 책</p>
-   <form><input aria-label="셋째 땀의 말" autocomplete="off" placeholder="말을 넣어 주세요"><button>끊기</button></form>
+   <p class="hint">하얀 폰과 함께 손에 쥐여진 책</p>
+   <form><input aria-label="4번째 칸의 말" autocomplete="off" placeholder="말을 넣어 주세요"><button>두기</button></form>
    <p class="msg" aria-live="polite"></p>
   </div>
   <div class="body">
    <h3>『데미안』</h3>
-   <p>옆 침대 할아버지가 준 책은 표지가 다 닳아 있었다. 앞장에는 삐뚤빼뚤한 글씨로 ‘해인에게’. 함해인이라는 이름이 아직 남아 있는 곳은, 이제 이 세상에 그 한 줄뿐이다.</p>
-   <p>그는 그 책을 버리지 못했다. 이사할 때마다 가장 먼저 챙기고, 연필 밑줄은 읽을 때마다 늘었다. 알을 깨고 나오려는 새, 이마의 표식, 자기 자신에게로 가는 길.</p>
-   <p>그러나 흑의 손을 잡은 밤, 그는 가장 많이 밑줄 그었던 대목 위에 검은 잉크를 덧칠했다. <span class="ink">태어나려는 자는 하나의 세계를 깨뜨려야 한다</span>. 그리고 책을 덮었다. 그 뒤로 펼치지 않는다.</p>
-   <p class="note">버리지는 못하고, 펼치지도 못하는 책. 벌받아야 한다고 믿는 사람치고는, 미련이 너무 많다.</p>
+   <p>그날 할아버지가 폰과 함께 건넨 것은 표지가 다 닳은 책 한 권이었다. 앞장에는 삐뚤빼뚤한 글씨로 ‘해인에게’. 함해인이라는 이름이 아직 남아 있는 곳은, 이제 이 세상에 그 한 줄뿐이다.</p>
+   <p>이름을 버리고, 집을 버리고, 동생에게서 형을 지운 사람이 끝내 그 책만은 놓지 못했다. 이사할 때마다 가장 먼저 챙기고, 잠이 오지 않는 새벽이면 이미 외워 버린 대목을 다시 펼친다. 알을 깨고 나오려는 새, 이마의 표식, 자기 자신에게로 가는 길. 읽을 때마다 연필 밑줄이 하나씩 늘고, 책장 모서리는 손때로 둥글게 닳았다.</p>
+   <p class="note">벌받아야 한다고 믿는 사람치고는, 미련이 너무 많다.</p>
+   <p class="q">해인아, 너도 끝까지 가라.</p>
   </div>
  </section>
-
- <section class="layer" data-i="3" id="st-4">
-  <div class="lh"><span class="no">IV</span><h2>흑의 손</h2><span class="lat">Manus nigra</span></div>
-  <div class="gate">
-   <p class="hint">그에게 먼저 손을 내민 검은 새</p>
-   <form><input aria-label="넷째 땀의 말" autocomplete="off" placeholder="말을 넣어 주세요"><button>끊기</button></form>
-   <p class="msg" aria-live="polite"></p>
-  </div>
-  <div class="body">
-   <h3>흑조 黑鳥</h3>
-   <p>흑조는 말했다. 회사의 프로젝트가 성공하면 판정받은 이들 모두가 다시 인간이 된다고. 그러니 그 일을 함께 막아 달라고.</p>
-   <p>그는 웃었다. 늘 그렇듯 아무것도 모르는 얼굴로, 그리고 그 손을 잡았다. 흑조가 무엇 때문에 막으려 하는지는 묻지 않았다. 이유가 무엇이든, 그가 바라는 결말은 같았으니까.</p>
-   <p>그가 두려운 건 사람들이 인간으로 돌아가는 일이 아니었다. 남의 심장을 훔쳐 살고 동생을 버린 사람이 인간이 되어도 되는 세상. 그 세상에서는 그도 다시 함해인이 되어, 해원 앞에 서야 한다.</p>
-   <p class="q">체크. 이번엔 제가 먼저 막을게요.</p>
-  </div>
- </section>
-
  <section class="layer" data-i="4" id="st-5">
-  <div class="lh"><span class="no">V</span><h2>신이면서 악마인</h2><span class="lat">Deus</span></div>
+  <div class="lh"><span class="no">e8</span><h2>고해하지 못한 사람</h2><span class="lat">Confessio</span></div>
   <div class="gate">
-   <p class="hint">빛과 어둠을 한 손에 쥔 신의 이름</p>
-   <form><input aria-label="다섯째 땀의 말" autocomplete="off" placeholder="말을 넣어 주세요"><button>끊기</button></form>
+   <p class="hint">할머니 몰래 다니는 곳</p>
+   <form><input aria-label="5번째 칸의 말" autocomplete="off" placeholder="말을 넣어 주세요"><button>두기</button></form>
    <p class="msg" aria-live="polite"></p>
   </div>
   <div class="body">
-   <h3>아브락사스 ABRAXAS</h3>
-   <p>책 귀퉁이에 오래전 밑줄 그어 둔 이름. 신이면서 동시에 악마인 신. 그 신은 용서하는 손과 벌하는 손을 함께 가졌을 것이다.</p>
-   <p>그렇다면 자신은 그중 벌하는 손이 되면 된다. 메스는 이제 껍데기를 가르지 않는다. 금이 간 곳을 한 땀, 한 땀 꿰맨다. 알 속의 새가 날개도 없이 떨어지지 않도록. 아무도 혼자 벌을 피하지 않도록.</p>
-   <p>그러나 가장 아래의 실밥 밑에 숨겨 둔 것은 다른 이유다. 모두가 판정받은 그대로 남는다면, 그는 끝까지 함기현으로 죽을 수 있다. 아무도 그를 용서할 필요가 없다. 해원도.</p>
-   <p class="q">제가 인간이 되면…<br>해원이가 저를 용서해야 하잖아요.</p>
+   <h3>성당</h3>
+   <p>할머니는 매일 새벽 병원 앞 작은 절에서 손주를 위해 염불을 외었다. 그는 그 소리를 들으며 잠들었고, 지금도 채혈실 앞에서는 나무아미타불을 센다. 그러나 할머니 몰래 성당에 다닌다. 남의 심장으로 살아남은 사람에게는 용서를 빌 상대가 필요했고, 부처님은 너무 자비로워서 벌을 주지 않을 것 같았으니까.</p>
+   <p>그래서 그는 모든 것을 신이 준 벌이라 믿는다. 망가진 심장도, 하얗게 센 머리도, 동생을 두고 온 일도. 할머니에게는 끝내 말하지 못했다. 평생 자신을 위해 외어 온 그 기도가 닿지 않았다고 믿는다는 것을.</p>
+   <p>점점 시한부에 가까워지는 인생. 그가 바라는 것은 오래 사는 일이 아니다. 판정서 위의 비인간이 아니라 한 사람의 인간으로, 끝줄에 닿는 것.</p>
+   <p class="q">인간답게, 시한부 인생을 마치는 것.</p>
   </div>
  </section>
 </main>
 
 <section id="finale" aria-live="polite">
  <figure><img src="bird.jpg" width="736" height="734" alt="잿빛 안개 속 언덕 위, 긴 코트 자락을 휘날리며 두 팔을 활짝 벌린 검은 실루엣"></figure>
- <p class="big">새는 신에게로 날아간다.<br>그 신의 이름은—</p>
- <p class="sm">다섯 땀을 모두 끊었습니다. 그래도 그는, 다시 꿰맬 겁니다.</p>
- <span class="lat">ABRAXAS</span>
- <button id="reset" type="button">실밥 다시 꿰매기</button>
+ <p class="big">1점짜리 폰이 끝줄에 닿았다.<br>이제 그는, 무엇이 될까.</p>
+ <p class="sm">다섯 칸을 모두 지났습니다. 끝줄 너머의 이야기는, 아직 판 위에 있습니다.</p>
+ <span class="lat">e8 = ?</span>
+ <button id="reset" type="button">폰을 처음 칸으로 되돌리기</button>
 </section>
 
-<footer><a href="../">하얀 폰</a> &nbsp;·&nbsp; 1점짜리 폰이 끝줄에 닿지 못하도록.</footer>
+<footer><a href="../">하얀 폰</a> &nbsp;/&nbsp; 1점짜리 폰이 끝줄에 닿을 때까지.</footer>
 
 <script>
 {
-const KEYS=[["cf158c9e21fe54272332e17afcd0ce459d7074206818847d4da2498bb6d1f788","e59721b08434c5f5999dde005c56267f7cda362c853b952e6bfbfa07b2592456","a7fa1eba3677b439df55152446c657ce6018501515af6fdd4a4e480df4b3fa51","dee564f4bd020151972fe6f480185ca2e0fd951fe0beb38338a9458db8d1e656","9c329ccf7d5ac78e35a4ebb9ecddd4543fb2f6cbce0cbe12b39fb1cd0db0c696"],["c621df57c08e1ed4ea98ce15e782c4406875c7f6942162cc2e50b2136135146b","28fdae8deae31d6eafd18b70d878f6d8a3136f267ce273777c089a42ac590438","1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb","6532e72365b6b01eac534c93a084f2f1792016f80b2095e0481369b095d369e6"],["330de2f9fbf049c55aec8c205a6bb6a799c3594fc1f25fb973a283da24c8d679","05571f2b6fa59baf32de5fab6467634cae109553e6b58c4c0c3af9992d6793df","f96fd6087223d6999fc7c22623021b873f63fb9064827acb79314f909dcf69a7"],["d0902a4903d90cd88f8842f0ad8c504b89d9af50b0a9a68a96a1105ac135b302","65679e7b08292e7803ddc212e561945e45de3c1c535c089f394e60cc3a103cbf","9da1355a76a54552fd9192eea5fe98fa4423f34d6e98bcdf89f7d14fd3f56a3f"],["ab0a2b3d1e1bcbc3bdd436ee4935f5fe5ed162e3d093b68ed1b2394f4c7f8741","743ae4a7b49b6a069b29ec422b0c7f83e4241e9307982ef38ed2c7477c334ecc","ef93b6033efaefd4f90ee9eee469f15996b7eae2ffd91880a8a8a921172eaf4d","5edce61ce4888fb1fb74f980b103e65a46a05cd0ee596dd0c9b876e593aa1ed3"]];
+const KEYS=[["cf158c9e21fe54272332e17afcd0ce459d7074206818847d4da2498bb6d1f788","e59721b08434c5f5999dde005c56267f7cda362c853b952e6bfbfa07b2592456","a7fa1eba3677b439df55152446c657ce6018501515af6fdd4a4e480df4b3fa51","dee564f4bd020151972fe6f480185ca2e0fd951fe0beb38338a9458db8d1e656","9c329ccf7d5ac78e35a4ebb9ecddd4543fb2f6cbce0cbe12b39fb1cd0db0c696"],["30483f3eb547bac0e5d4a46745832fed67ffcb4b431f6232932c7a2b5dcb6756","0d80f12086f24c0630bfce529c4408cb11faa8c75eea0a0dd4d959cd6eb68bd9","8cbaf3a015e9b5c1d4fcbaa35e90d26b37f2f729ecdef4af24d4adad58e84d43","699062a2653e25c684107955963492fc74b9b91922bd0c547f1dc91495d9055d","3cb968a982080be1d7a5df98dc49673a8c052d2642ef7730b7753cee5b87c3dd"],["c621df57c08e1ed4ea98ce15e782c4406875c7f6942162cc2e50b2136135146b","28fdae8deae31d6eafd18b70d878f6d8a3136f267ce273777c089a42ac590438","1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb","6532e72365b6b01eac534c93a084f2f1792016f80b2095e0481369b095d369e6"],["330de2f9fbf049c55aec8c205a6bb6a799c3594fc1f25fb973a283da24c8d679","05571f2b6fa59baf32de5fab6467634cae109553e6b58c4c0c3af9992d6793df","f96fd6087223d6999fc7c22623021b873f63fb9064827acb79314f909dcf69a7"],["d3997782e4484b895c96d371ef779a3ecf37958af22cae3da3c533c3887f6dee","cdeadf645170c1e5d762dcf0721a4a6798fa36fc5a6cb0c5ac15d2a109bb24e4","24c3101dae86eeec60ee4325fea6914c384ecb77b91ae408f40a41e537e4b3fb","2e5118a2f3789cbdb49c2fc2d355ea9facaad7407a52fe57eb1596fc4d30604a"]];
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const norm=v=>v.normalize('NFC').replace(/\s+/g,'').trim().toLowerCase();
-const SAVE='haein-stitches';
+const SAVE='haein-file';
 let opened=0;try{opened=Math.min(5,parseInt(localStorage.getItem(SAVE)||'0',10)||0)}catch(e){}
 
-/* egg: an ovoid with a zigzag seam down the middle, five stitches across it */
-const svg=document.getElementById('egg');
-const ys=[92,148,204,260,316];
-const seamX=y=>150+Math.sin(y/22)*9;
-let seam='M'+seamX(40).toFixed(1)+' 40';for(let y=52;y<=352;y+=12)seam+=' L'+(seamX(y)+((y/12)%2?-6:6)).toFixed(1)+' '+y;
-let s='<defs><radialGradient id="eg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#4a4848"/><stop offset=".5" stop-color="#1a1919"/><stop offset="1" stop-color="#050505"/></radialGradient></defs>'
- +'<ellipse cx="150" cy="362" rx="92" ry="12" fill="#000" opacity=".6"/>'
- +'<path d="M150 18 C 238 18 282 150 282 232 C 282 312 222 358 150 358 C 78 358 18 312 18 232 C 18 150 62 18 150 18Z" fill="url(#eg)" stroke="#3a3838"/>'
- +'<ellipse cx="104" cy="96" rx="26" ry="14" fill="#fff" opacity=".07" transform="rotate(-32 104 96)"/>'
- +'<path class="seam" d="'+seam+'"/><path class="glow" id="glow" d="'+seam+'"/>';
-ys.forEach((y,i)=>{const x=seamX(y);
- s+='<g class="st" data-i="'+i+'" tabindex="0" role="button" aria-label="'+(i+1)+'번째 실밥">'
-  +'<rect x="'+(x-34)+'" y="'+(y-20)+'" width="68" height="40" fill="transparent"/>'
-  +'<line class="a" x1="'+(x-22)+'" y1="'+(y-11)+'" x2="'+(x+22)+'" y2="'+(y+11)+'"/>'
-  +'<line class="b" x1="'+(x-22)+'" y1="'+(y+11)+'" x2="'+(x+22)+'" y2="'+(y-11)+'"/></g>'});
-svg.innerHTML=s;
-const glow=document.getElementById('glow');const L=glow.getTotalLength();glow.style.setProperty('--len',L);
-
+/* one file of the board, e3 up to e8; the white pawn climbs a square per right word */
+const file=document.getElementById('file'),pawn=document.getElementById('pawn');
+let fh='';for(let r=8;r>=3;r--){const i=r-4;
+ fh+='<span class="rk">'+r+'</span><button type="button" class="sq'+(r===8?' goal':'')+'" data-i="'+i+'" aria-label="e'+r+(i>=0?' 칸, '+(i+1)+'번째 비밀':' 칸, 시작')+'"></button>'}
+file.innerHTML=fh;
+const sqs=[...file.querySelectorAll('.sq')].filter(b=>+b.dataset.i>=0).sort((a,b)=>a.dataset.i-b.dataset.i);
 const layers=[...document.querySelectorAll('.layer')];
-const sts=[...svg.querySelectorAll('.st')];
 const count=document.getElementById('count');
 const finale=document.getElementById('finale');
 
 function paint(){
  layers.forEach((el,i)=>{el.classList.toggle('open',i<opened);el.classList.toggle('waiting',i>opened)});
- sts.forEach((g,i)=>{g.classList.toggle('cut',i<opened);g.classList.toggle('next',i===opened)});
- glow.style.strokeDashoffset=L*(1-opened/5);
- count.textContent=opened>=5?'다섯 땀이 모두 끊겼습니다.':'끊은 실밥 '+opened+' / 5';
+ sqs.forEach((q,i)=>{q.classList.toggle('done',i<opened-1);q.classList.toggle('next',i===opened)});
+ pawn.style.top=((5-opened)*64)+'px';
+ count.textContent=opened>=5?'끝줄에 닿았습니다.':'지나온 칸 '+opened+' / 5';
  finale.classList.toggle('on',opened>=5);
 }
 paint();
@@ -262,13 +246,13 @@ layers.forEach((el,i)=>{
    msg.textContent='';inp.value='';paint();
    if(opened>=5)setTimeout(()=>finale.scrollIntoView({behavior:'smooth',block:'start'}),900);
   }else{
-   msg.textContent='실밥이 끊어지지 않습니다.';
+   msg.textContent='폰이 움직이지 않습니다.';
    f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');
   }
  });
 });
 const go=i=>{const el=layers[i];if(i===opened){const inp=el.querySelector('input');inp.focus({preventScroll:true});}el.scrollIntoView({behavior:'smooth',block:'start'})};
-sts.forEach((g,i)=>{g.addEventListener('click',()=>go(i));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i)}})});
+sqs.forEach((q,i)=>q.addEventListener('click',()=>go(Math.min(i,opened<5?opened:i))));
 document.getElementById('reset').addEventListener('click',()=>{opened=0;try{localStorage.removeItem(SAVE)}catch(e){}paint();window.scrollTo({top:0,behavior:'smooth'})});
 
 /* music plays only if tengaku.mp3 sits next to this page */
