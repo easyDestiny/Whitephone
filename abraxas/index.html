@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>해인에게</title>
+<title>그를 위해 쓰인 책</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta property="og:title" content="해인에게">
-<meta property="og:description" content="기현이 아닌, 해인에게 쓰인 책 한 권">
+<meta property="og:title" content="그를 위해 쓰인 책">
+<meta property="og:description" content="기현이 아닌, ‘그’를 위해 쓰인 책 한 권">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Bodoni+Moda:ital,opsz@1,6..96&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ body{margin:0;color:var(--ink);font:16px/2 "Gowun Batang",serif;word-break:keep-
 .page::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(30% 20% at 90% 8%,rgba(120,90,40,.12),transparent),radial-gradient(25% 18% at 8% 92%,rgba(120,90,40,.1),transparent)}
 .endpaper{text-align:center;min-height:300px;display:flex;flex-direction:column;justify-content:center}
 .endpaper .to{font:400 clamp(44px,13vw,64px)/1.2 "Nanum Pen Script",cursive;color:#3b3734;transform:rotate(-4deg)}
-.endpaper .by{margin-top:6px;font:400 22px "Nanum Pen Script",cursive;color:var(--pencil);transform:rotate(-2deg)}
+.nm{position:relative;display:inline-block}.nm>span{filter:blur(7px);opacity:.55;transition:filter 1.6s ease,opacity 1.6s ease}.nm::after{content:"";position:absolute;left:-6%;right:-6%;top:28%;bottom:22%;background:repeating-linear-gradient(-12deg,rgba(60,55,50,.75) 0 3px,transparent 3px 7px);border-radius:40%;transition:opacity 1.2s ease}body.named .nm>span{filter:none;opacity:1}body.named .nm::after{opacity:0}body.named .unnamed{display:none}.endpaper .by{margin-top:6px;font:400 22px "Nanum Pen Script",cursive;color:var(--pencil);transform:rotate(-2deg)}
 .endpaper .q{margin-top:34px;color:var(--soft);font-size:14px}
 .toc h2{margin:0 0 14px;text-align:center;font:400 15px "Gowun Batang",serif;letter-spacing:.6em;color:var(--soft)}
 .toc ol{list-style:none;margin:0;padding:0}
@@ -107,22 +107,22 @@ footer{text-align:center;padding:30px 0 50px;color:#6d655d;font-size:12px;letter
 </style>
 </head>
 <body>
-<div id="intro" role="button" tabindex="0" aria-label="눌러서 들어가기"><p>기현이 아닌,</p><p>해인에게 쓰인 책 한 권</p><p class="tap">눌러 주세요</p></div>
+<div id="intro" role="button" tabindex="0" aria-label="눌러서 들어가기"><p>기현이 아닌,</p><p>‘그’를 위해 쓰인 책 한 권</p><p class="tap">눌러 주세요</p></div>
 <audio id="song" src="tengaku.mp3" loop preload="none"></audio>
 <button id="bgm" type="button" aria-label="배경 음악 켜기" hidden>♪</button>
 
 <div class="book">
  <section class="cover" aria-label="책 표지">
-  <span class="t1 de">Für Haein</span>
-  <span class="t2">기현이 아닌, 해인에게 쓰인 책 한 권</span>
+  <span class="t1 de">Für Ihn</span>
+  <span class="t2">기현이 아닌, ‘그’를 위해 쓰인 책 한 권</span>
   <figure class="plate"><img src="board.jpg" width="736" height="736" alt="쓰러진 체스 말들 사이에 홀로 서 있는 하얀 폰"></figure>
   <span class="t3">nach Demian, 1919</span>
  </section>
 
  <section class="page endpaper" aria-label="면지">
-  <p class="to">해인에게</p>
+  <p class="to"><span class="nm" aria-label="지워진 이름"><span>해인</span></span>에게</p>
   <p class="by">너도 끝까지 가라.</p>
-  <p class="q">이 책은 기현이 아니라, 너에게 쓰였다.</p>
+  <p class="q">이 책은 기현이 아니라, ‘그’를 위해 쓰였다.<br><span class="unnamed">지워진 이름은, 첫 장을 펼치면 돌아온다.</span></p>
  </section>
 
  <nav class="page toc" aria-label="차례">
@@ -254,6 +254,7 @@ function paint(){
  lis.forEach((l,i)=>{l.classList.toggle('open',i<opened);l.classList.toggle('next',i===opened);l.classList.toggle('wait',i>opened)});
  count.textContent=opened>=N?'끝까지 읽었다.':'펼친 장 '+opened+' / '+N;
  last.classList.toggle('on',opened>=N);
+ document.body.classList.toggle('named',opened>=1);
 }
 paint();
 chs.forEach((c,i)=>{
