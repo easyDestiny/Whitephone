@@ -6,7 +6,7 @@
 <title>해인에게</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta property="og:title" content="해인에게">
-<meta property="og:description" content="표지가 다 닳은 책 한 권">
+<meta property="og:description" content="기현이 아닌, 해인에게 쓰인 책 한 권">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Bodoni+Moda:ital,opsz@1,6..96&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@ body{margin:0;color:var(--ink);font:16px/2 "Gowun Batang",serif;word-break:keep-
  box-shadow:0 30px 60px -20px #000,inset 0 0 60px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9% 10%;color:#c9b98f}
 .cover::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 50% at 70% 85%,rgba(0,0,0,.45),transparent),radial-gradient(40% 30% at 20% 10%,rgba(255,255,255,.05),transparent);pointer-events:none}
 .cover .t1{font-size:clamp(46px,14vw,74px);line-height:1;letter-spacing:.02em;text-shadow:0 1px 0 rgba(0,0,0,.7),0 -1px 0 rgba(255,255,255,.15)}
-.cover .t2{margin-top:12px;font-size:clamp(13px,3.6vw,16px);line-height:1.5;opacity:.85}
+.cover .t2{margin-top:14px;font:400 clamp(13px,3.6vw,15px)/1.6 "Gowun Batang",serif;letter-spacing:.12em;opacity:.8}
 .plate{margin:7% auto;width:62%;padding:6px;background:#d9cfb9;box-shadow:0 3px 8px rgba(0,0,0,.6);transform:rotate(-1.2deg)}
 .plate img{display:block;width:100%;height:auto;filter:grayscale(1) sepia(.25) contrast(1.05)}
 .cover .t3{font:italic 400 clamp(12px,3.4vw,14px) "Bodoni Moda",serif;letter-spacing:.2em;opacity:.7}
@@ -107,22 +107,22 @@ footer{text-align:center;padding:30px 0 50px;color:#6d655d;font-size:12px;letter
 </style>
 </head>
 <body>
-<div id="intro" role="button" tabindex="0" aria-label="눌러서 들어가기"><p>표지가 다 닳은 책 한 권.</p><p>해인에게</p><p class="tap">눌러 주세요</p></div>
+<div id="intro" role="button" tabindex="0" aria-label="눌러서 들어가기"><p>기현이 아닌,</p><p>해인에게 쓰인 책 한 권</p><p class="tap">눌러 주세요</p></div>
 <audio id="song" src="tengaku.mp3" loop preload="none"></audio>
 <button id="bgm" type="button" aria-label="배경 음악 켜기" hidden>♪</button>
 
 <div class="book">
  <section class="cover" aria-label="책 표지">
-  <span class="t1 de">Demian</span>
-  <span class="t2 de">Die Geschichte von Emil Sinclairs Jugend</span>
+  <span class="t1 de">Für Haein</span>
+  <span class="t2">기현이 아닌, 해인에게 쓰인 책 한 권</span>
   <figure class="plate"><img src="board.jpg" width="736" height="736" alt="쓰러진 체스 말들 사이에 홀로 서 있는 하얀 폰"></figure>
-  <span class="t3">1919</span>
+  <span class="t3">nach Demian, 1919</span>
  </section>
 
  <section class="page endpaper" aria-label="면지">
   <p class="to">해인에게</p>
   <p class="by">너도 끝까지 가라.</p>
-  <p class="q">"…그 사람 몫까지 살려면, 저는 9점은 돼야 하거든요."</p>
+  <p class="q">이 책은 기현이 아니라, 너에게 쓰였다.</p>
  </section>
 
  <nav class="page toc" aria-label="차례">
@@ -136,15 +136,15 @@ footer{text-align:center;padding:30px 0 50px;color:#6d655d;font-size:12px;letter
   <header class="chh"><span class="rn">I</span><h2 class="de">Zwei Welten</h2><p class="ko">두 세계<span class="sub"> · 죽은 이름</span></p></header>
   <div class="gate">
    <p class="glued">이 장은 아직 붙어 있다.</p>
-   <p class="note">팔만 장의 나무판을 지키는 절. 그 이름에서 마지막 한 글자를 지우면, 그가 버린 것이 남는다.</p>
+   <p class="note">팔만 장의 나무판을 지키는 절. 그 이름에서 마지막 한 글자를 지우면, 네가 버린 것이 남는다.</p>
    <form><input aria-label="I장 여백에 적을 말" autocomplete="off" placeholder="여백에 적기"><button>펼치기</button></form>
    <p class="msg" aria-live="polite"></p>
   </div>
   <div class="txt"><h3>함해인 咸海印</h3>
-   <p>바다에 온 세상이 도장처럼 비친다는 이름. 할머니가 절에서 받아 왔다던 그 이름은, 스무 살 겨울 병실에 남겨졌다. 동생 해원이 마지막으로 들은 소식은 형이 오늘 밤을 넘기기 어렵다는 말이었고, 그날 밤 심장이 왔다.</p>
-   <p>살아서 병원 문을 나선 사람은 집으로 돌아가지 않았다. 이식 수술비, 평생 먹어야 할 면역억제제 값. 그 빚을 열두 살 동생의 어깨에 얹고 싶지 않아서, 이름을 바꾸고, 머리를 물들이고, 도망쳤다. 병원 문을 나선 사람은 바둑판 위의 검은 돌, 함기현이었다.</p>
-   <p>그래서 해원에게 형은 지금도 이식 전에 죽은 사람이다. 정말 돈 때문이었는지, 속죄를 하고 싶었던 건지, 그는 아직도 모른다.</p>
-   <p class="pen">참 못된 형이다.</p></div>
+   <p>해인아. 바다에 온 세상이 도장처럼 비친다는 이름. 할머니가 절에서 받아 온 그 이름을, 너는 스무 살 겨울 병실에 두고 나왔지.</p>
+   <p>해원이 마지막으로 들은 소식은 형이 오늘 밤을 넘기기 어렵다는 말이었어. 그날 밤 심장이 왔고, 너는 살았어. 그런데 집으로 돌아가지 않았지. 이식 수술비, 평생 먹어야 할 면역억제제 값. 그 빚을 열두 살 동생의 어깨에 얹고 싶지 않아서, 이름을 바꾸고 머리를 물들이고 도망쳤어.</p>
+   <p>병원 문을 나선 건 네가 아니라 기현이었다. 그래서 해원에게 너는 지금도 이식 전에 죽은 형이야. 정말 돈 때문이었는지, 속죄였는지는 너도 모르겠지.</p>
+   <p class="pen">참 못된 형이구나, 해인아.</p></div>
  </article>
   <span class="folio">1</span>
  </div>
@@ -152,15 +152,15 @@ footer{text-align:center;padding:30px 0 50px;color:#6d655d;font-size:12px;letter
   <header class="chh"><span class="rn">II</span><h2 class="de">Kain</h2><p class="ko">카인<span class="sub"> · 표식</span></p></header>
   <div class="gate">
    <p class="glued">이 장은 아직 붙어 있다.</p>
-   <p class="note">세 글자. 첫 글자는 지금 이름의 가운데 글자, 둘째는 버린 이름에서 성을 뗀 첫 글자, 셋째는 ‘돌’을 뜻하는 한자의 음.</p>
+   <p class="note">세 글자. 첫 글자는 네가 지금 쓰는 이름의 가운데 글자, 둘째는 네 이름의 첫 글자, 셋째는 ‘돌’을 뜻하는 한자의 음.</p>
    <form><input aria-label="II장 여백에 적을 말" autocomplete="off" placeholder="여백에 적기"><button>펼치기</button></form>
    <p class="msg" aria-live="polite"></p>
   </div>
   <div class="txt"><h3>기해석 50%</h3>
-   <p>같은 날 받은 결과지 맨 아래에는 처음 보는 숫자가 적혀 있었다. 기해석 50%. 규정상 그는 더 이상 인간으로 분류될 수 없었고, 판정서 한 장에 의사 면허도 체스 선수 등록도 지워졌다.</p>
-   <p>기해석이 퍼질수록, 심장이 점점 굳을수록 몸의 색소가 빠져나갔다. 머리카락은 뿌리부터 하얗게 셌고, 오른쪽 눈동자는 알비노처럼 핏빛으로 물들었다. 기침 끝에는 피가 섞여 나와, 손등으로 입가를 훔치는 버릇이 생겼다.</p>
-   <p>거울 속 흰 머리를 보며 그는 카인을 떠올렸다. 이마에 표식이 찍힌 사람. 그 흰색이 제 몸에서 인간이 빠져나간 자리만큼의 색이라는 것을, 그는 알았다.</p>
-   <p class="pen">그리고 나도, 끝내 사람이 되지 못했구나.</p></div>
+   <p>서른두 살 봄, 결과지 맨 아래에 처음 보는 숫자가 적혀 있었지. 기해석 50%. 규정은 너를 더 이상 인간으로 분류하지 않았고, 판정서 한 장에 면허도 체스 선수 등록도 지워졌어.</p>
+   <p>기해석이 퍼질수록, 심장이 점점 굳을수록 몸의 색소가 빠져나갔어. 머리카락은 뿌리부터 하얗게 셌고, 오른쪽 눈동자는 알비노처럼 핏빛으로 물들었지. 기침 끝에 피가 섞여 나와서, 너는 손등으로 입가를 훔치는 버릇이 생겼어.</p>
+   <p>거울 앞에서 너는 카인을 떠올렸겠지. 이마에 표식이 찍힌 사람. 그 흰색이 네 몸에서 인간이 빠져나간 자리만큼의 색이라고 믿으면서.</p>
+   <p class="pen">표식이 있다고, 사람이 아닌 건 아니야.</p></div>
  </article>
   <span class="folio">2</span>
  </div>
@@ -168,15 +168,15 @@ footer{text-align:center;padding:30px 0 50px;color:#6d655d;font-size:12px;letter
   <header class="chh"><span class="rn">III</span><h2 class="de">Der Schächer</h2><p class="ko">십자가 위의 도둑<span class="sub"> · 남의 심장</span></p></header>
   <div class="gate">
    <p class="glued">이 장은 아직 붙어 있다.</p>
-   <p class="note">하루에 십만 번쯤 뛴다. 그의 가슴에서 뛰는 것은, 그의 두 번째다. (두 글자)</p>
+   <p class="note">하루에 십만 번쯤 뛴다. 네 가슴에서 뛰는 것은, 너의 두 번째다. (두 글자)</p>
    <form><input aria-label="III장 여백에 적을 말" autocomplete="off" placeholder="여백에 적기"><button>펼치기</button></form>
    <p class="msg" aria-live="polite"></p>
   </div>
-  <div class="txt"><h3>심장 이식</h3>
-   <p>감기인 줄 알았던 열 끝에 쓰러졌고, 바이러스가 심장 근육을 망가뜨렸다. 기계에 매달린 채 스물한 살 생일을 병실에서 맞았다. 매일 아침 피를 뽑을 때마다 그는 눈을 감고 할머니가 가르쳐 준 나무아미타불을 셌다. 피만 보면 손끝부터 하얗게 식는 버릇도 그때 생겼다.</p>
-   <p>어느 날 밤, 이름도 얼굴도 모르는 뇌사 기증자의 심장이 그의 가슴에 들어왔다. 퇴원하던 날 옆 침대 할아버지가 하얀 폰 하나를 쥐여 주며 말했다. 가장 값싼 말, 1점. 그래도 끝줄에 닿으면 퀸이 된다고. 남의 목숨을 받아 9점이 된 그는, 그 값을 갚으려 끝내 의사가 되었다.</p>
-   <p>그리고 서른두 살 봄. 이식받은 심장의 혈관이 조금씩 좁아지고 있다고 했다. 언제까지 버틸지는 아무도 장담하지 못했다.</p>
-   <p class="pen">남의 심장은, 끝내 내 것이 되지 못했구나.</p></div>
+  <div class="txt"><h3>남의 심장</h3>
+   <p>감기인 줄 알았던 열 끝에 너는 쓰러졌어. 바이러스가 심장 근육을 망가뜨렸고, 기계에 매달린 채 스물한 살 생일을 병실에서 맞았지. 매일 아침 피를 뽑을 때마다 눈을 질끈 감고 할머니가 가르쳐 준 나무아미타불을 셌어. 피만 보면 손끝부터 하얗게 식는 버릇은 그때 생긴 거야.</p>
+   <p>어느 밤, 이름도 얼굴도 모르는 사람의 심장이 네 가슴에 들어왔어. 너는 그걸 훔친 시간이라고 불렀지. 십자가 위의 도둑처럼, 남의 몫으로 살아남았다고. 그래서 피를 무서워하면서도 끝내 의사가 됐어. 누군가를 살려야 빚이 갚아질 것 같아서.</p>
+   <p>그리고 서른두 살 봄. 그 심장의 혈관이 조금씩 좁아지고 있다고 했어. 언제까지 버틸지는 아무도 장담하지 못했지.</p>
+   <p class="pen">네가 훔친 게 아니야. 받은 거야.</p></div>
  </article>
   <span class="folio">3</span>
  </div>
@@ -184,15 +184,15 @@ footer{text-align:center;padding:30px 0 50px;color:#6d655d;font-size:12px;letter
   <header class="chh"><span class="rn">V</span><h2 class="de">Der Vogel kämpft sich aus dem Ei</h2><p class="ko">새는 알에서 나오려 싸운다<span class="sub"> · 버리지 못한 책</span></p></header>
   <div class="gate">
    <p class="glued">이 장은 아직 붙어 있다.</p>
-   <p class="note">1919년, 에밀 싱클레어라는 이름을 달고 세상에 나온 책. 그 책의 제목이 된 소년의 이름.</p>
+   <p class="note">1919년, 에밀 싱클레어라는 이름을 달고 세상에 나온 책. 지금 네 손에 들린 이 책의 제목.</p>
    <form><input aria-label="V장 여백에 적을 말" autocomplete="off" placeholder="여백에 적기"><button>펼치기</button></form>
    <p class="msg" aria-live="polite"></p>
   </div>
   <div class="txt"><h3>『데미안』</h3>
-   <p>그날 할아버지가 폰과 함께 건넨 것은 표지가 다 닳은 책 한 권이었다. 앞장에는 삐뚤빼뚤한 글씨로 ‘해인에게’. 함해인이라는 이름이 아직 남아 있는 곳은, 이제 이 세상에 그 한 줄뿐이다.</p>
-   <p>이름을 버리고, 집을 버리고, 동생에게서 형을 지운 사람이 끝내 그 책만은 놓지 못했다. 이사할 때마다 가장 먼저 챙기고, 잠이 오지 않는 새벽이면 이미 외워 버린 대목을 다시 펼친다. 알을 깨고 나오려는 새, 이마의 표식, 자기 자신에게로 가는 길. 읽을 때마다 연필 밑줄이 하나씩 늘고, 책장 모서리는 손때로 둥글게 닳았다.</p>
-   <p class="ul"><u>벌받아야 한다고 믿는 사람치고는, 미련이 너무 많다.</u></p>
-   <p class="pen">해인아, 너도 끝까지 가라.</p></div>
+   <p>퇴원하던 날, 옆 침대 할아버지가 하얀 폰 하나와 이 책을 네 손에 쥐여 주었지. 가장 값싼 말, 1점. 그래도 끝줄에 닿으면 퀸이 된다고. 너도 끝까지 가라고.</p>
+   <p>너는 이름도 집도 버리고, 동생에게서 형을 지웠으면서 이 책만은 놓지 못했어. 이사할 때마다 가장 먼저 챙기고, 잠이 안 오는 새벽이면 외워 버린 대목을 또 펼쳤지. 알을 깨고 나오려는 새, 이마의 표식, 자기 자신에게로 가는 길. 읽을 때마다 연필 밑줄이 하나씩 늘었어.</p>
+   <p class="ul"><u>앞장의 ‘해인에게’. 네 이름이 아직 남아 있는 곳은, 이제 이 세상에 그 한 줄뿐이야.</u></p>
+   <p class="pen">벌받아야 한다고 믿는 사람치고는, 미련이 너무 많구나.</p></div>
  </article>
   <span class="folio">4</span>
  </div>
@@ -200,15 +200,15 @@ footer{text-align:center;padding:30px 0 50px;color:#6d655d;font-size:12px;letter
   <header class="chh"><span class="rn">VI</span><h2 class="de">Jakobs Kampf</h2><p class="ko">야곱의 싸움<span class="sub"> · 고해하지 못한 사람</span></p></header>
   <div class="gate">
    <p class="glued">이 장은 아직 붙어 있다.</p>
-   <p class="note">종소리가 울리는 집 안, 문이 두 개 달린 작은 방. 창살 너머로는 얼굴이 보이지 않는다. 그는 끝내 그 문을 열지 못했다.</p>
+   <p class="note">종소리가 울리는 집 안, 문이 두 개 달린 작은 방. 창살 너머로는 얼굴이 보이지 않는다. 너는 끝내 그 문을 열지 못했다.</p>
    <form><input aria-label="VI장 여백에 적을 말" autocomplete="off" placeholder="여백에 적기"><button>펼치기</button></form>
    <p class="msg" aria-live="polite"></p>
   </div>
   <div class="txt"><h3>고해소 告解所</h3>
-   <p>할머니는 매일 새벽 병원 앞 작은 절에서 손주를 위해 염불을 외었다. 그는 그 소리를 들으며 잠들었고, 지금도 채혈실 앞에서는 나무아미타불을 센다. 그러나 할머니 몰래 성당에 다닌다. 남의 심장으로 살아남은 사람에게는 용서를 빌 상대가 필요했고, 부처님은 너무 자비로워서 벌을 주지 않을 것 같았으니까.</p>
-   <p>그래서 그는 모든 것을 신이 준 벌이라 믿는다. 망가진 심장도, 하얗게 센 머리도, 동생을 두고 온 일도. 할머니에게는 끝내 말하지 못했다. 평생 자신을 위해 외어 온 그 기도가 닿지 않았다고 믿는다는 것을.</p>
-   <p>털어놓으면 그만두어야 할 것 같아서, 그는 고해소 앞까지 갔다가 끝내 문을 열지 못하고 돌아섰다. 기도의 끝에는 아멘 대신 다른 말이 붙었다. 죄송합니다. 그리고, 살고 싶습니다.</p>
-   <p class="pen">벌받아야 한다는 거 알아요. 그래도, 한 번만.</p></div>
+   <p>할머니는 매일 새벽 병원 앞 작은 절에서 너를 위해 염불을 외었어. 너는 그 소리를 들으며 잠들었고, 지금도 채혈실 앞에서는 나무아미타불을 세지. 그러면서 할머니 몰래 성당에 다녀. 남의 심장으로 살아남은 사람에게는 용서를 빌 상대가 필요했고, 부처님은 너무 자비로워서 벌을 주지 않을 것 같았으니까.</p>
+   <p>그래서 너는 모든 것을 신이 준 벌이라 믿어. 망가진 심장도, 하얗게 센 머리도, 동생을 두고 온 일도. 할머니에게는 끝내 말하지 못했지. 평생 너를 위해 외어 온 그 기도가 닿지 않았다고 믿는다는 걸.</p>
+   <p>야곱은 밤새 천사와 씨름하며, 축복해 주기 전에는 놓지 않겠다고 버텼다지. 너는 고해소 앞까지 갔다가 문을 열지 못하고 돌아섰어. 기도의 끝에 아멘 대신 다른 말을 붙이고서. 죄송합니다. 그리고, 살고 싶습니다.</p>
+   <p class="pen">그 말, 들었어.</p></div>
  </article>
   <span class="folio">5</span>
  </div>
@@ -216,16 +216,16 @@ footer{text-align:center;padding:30px 0 50px;color:#6d655d;font-size:12px;letter
   <header class="chh"><span class="rn">VIII</span><h2 class="de">Anfang vom Ende</h2><p class="ko">끝의 시작<span class="sub"> · 끝줄</span></p></header>
   <div class="gate">
    <p class="glued">이 장은 아직 붙어 있다.</p>
-   <p class="note">숫자 하나가 50을 넘은 날, 규정은 그를 이 칸에서 지웠다. 면허도, 레이팅도, 이름도 아닌 것. 판이 끝나면 킹과 폰이 함께 돌아가는 상자처럼, 1점이든 9점이든 모두가 처음부터 들어 있던 곳. 그가 끝줄에서 퀸 대신 되고 싶은 것. (두 글자)</p>
+   <p class="note">숫자 하나가 50을 넘은 날, 규정은 너를 이 칸에서 지웠다. 면허도, 레이팅도, 이름도 아닌 것. 판이 끝나면 킹과 폰이 함께 돌아가는 상자처럼, 1점이든 9점이든 모두가 처음부터 들어 있던 곳. 네가 끝줄에서 퀸 대신 되고 싶은 것. (두 글자)</p>
    <form><input aria-label="VIII장 여백에 적을 말" autocomplete="off" placeholder="여백에 적기"><button>펼치기</button></form>
    <p class="msg" aria-live="polite"></p>
   </div>
   <div class="txt"><h3>인간 人間</h3>
-   <p>그는 모든 것을 벌이라 믿는다. 남의 심장으로 살아남은 값, 동생을 버린 값, 신을 두고 부처를 속인 값. 그러니 인간이 아니라는 판정도 마땅하다고, 1점짜리 폰이 판 밖으로 밀려나는 건 당연한 일이라고, 스스로를 달래 왔다.</p>
-   <p>그러나 그 판정서를 받아 든 날, 복도 의자에서 떨리는 손을 내려다보며 그는 처음으로 알았다. 자신이 무서워하는 것은 죽음이 아니라, 사람이 아닌 채로 죽는 일이라는 것을.</p>
-   <p>점점 시한부에 가까워지는 인생. 심장은 조금씩 느려지고, 머리카락과 눈동자에서는 색이 빠져나가고, 기침 끝에는 피가 묻어 나온다. 이제 그가 바라는 것은 오래 사는 일이 아니다. 판정서 위의 비인간이 아니라 한 사람의 인간으로, 끝줄에 닿는 것.</p>
+   <p>너는 모든 것을 벌이라 믿지. 남의 심장으로 살아남은 값, 동생을 버린 값. 그러니 인간이 아니라는 판정도 마땅하다고, 1점짜리 폰이 판 밖으로 밀려나는 건 당연하다고 스스로를 달래 왔어.</p>
+   <p>그런데 판정서를 받아 든 날, 복도 의자에서 떨리는 손을 내려다보며 너는 처음 알았지. 네가 무서운 건 죽음이 아니라, 사람이 아닌 채로 죽는 일이라는 걸.</p>
+   <p>점점 시한부에 가까워지는 인생. 심장은 조금씩 느려지고, 기침 끝에는 피가 묻어 나와. 이제 네가 바라는 건 오래 사는 일이 아니야. 판정서 위의 비인간이 아니라 한 사람의 인간으로, 끝줄에 닿는 것.</p>
    <p class="ul"><u>1점짜리 폰이 끝줄에서 바라는 승진은 퀸이 아니라, 그저 사람이었다.</u></p>
-   <p class="pen">인간답게, 시한부 인생을 마치는 것.</p></div>
+   <p class="pen">인간답게, 시한부 인생을 마치렴. 해인아.</p></div>
  </article>
   <span class="folio">6</span>
  </div>
@@ -246,7 +246,7 @@ const KEYS=[["cf158c9e21fe54272332e17afcd0ce459d7074206818847d4da2498bb6d1f788",
 const N=KEYS.length;
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const norm=v=>v.normalize('NFC').replace(/\s+/g,'').trim().toLowerCase();
-const SAVE='haein-book';
+const SAVE='haein-book2';
 let opened=0;try{opened=Math.min(N,parseInt(localStorage.getItem(SAVE)||'0',10)||0)}catch(e){}
 const chs=[...document.querySelectorAll('.ch')],lis=[...document.querySelectorAll('#toc li')],count=document.getElementById('count'),last=document.getElementById('last');
 function paint(){
