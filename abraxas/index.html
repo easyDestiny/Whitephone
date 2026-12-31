@@ -110,7 +110,8 @@ footer{text-align:center;padding:30px 0 50px;color:#6d655d;font-size:12px;letter
 </head>
 <body>
 <div id="intro" role="button" tabindex="0" aria-label="눌러서 들어가기"><p>기현이 아닌,</p><p>‘그’를 위해 쓰인 책 한 권</p><p class="tap">눌러 주세요</p></div>
-<audio id="song" src="tengaku.mp3" loop preload="none"></audio>
+<audio id="song" src="bgm.mp3" loop preload="auto"></audio>
+<audio id="flip" src="flip.mp3" preload="auto"></audio>
 <button id="bgm" type="button" aria-label="배경 음악 켜기" hidden>♪</button>
 
 <div class="book">
@@ -260,20 +261,21 @@ chs.forEach((c,i)=>{
  f.addEventListener('submit',async e=>{
   e.preventDefault();if(i!==opened)return;
   let h='';try{h=await sha(norm(inp.value))}catch(err){}
-  if(KEYS[i].includes(h)){opened=i+1;try{localStorage.setItem(SAVE,String(opened))}catch(err){}msg.textContent='';inp.value='';paint();
+  if(KEYS[i].includes(h)){opened=i+1;try{localStorage.setItem(SAVE,String(opened))}catch(err){}msg.textContent='';inp.value='';flip();paint();
    if(opened>=N)setTimeout(()=>last.scrollIntoView({behavior:'smooth',block:'start'}),900)}
   else{msg.textContent='책장이 떨어지지 않는다.';f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
  });
 });
 lis.forEach((l,i)=>l.querySelector('button').addEventListener('click',()=>{const t=chs[Math.min(i,opened<N?Math.max(opened,0):i)];t.scrollIntoView({behavior:'smooth',block:'start'})}));
-document.getElementById('reset').addEventListener('click',()=>{opened=0;try{localStorage.removeItem(SAVE)}catch(e){}paint();window.scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('reset').addEventListener('click',()=>{flip();opened=0;try{localStorage.removeItem(SAVE)}catch(e){}paint();window.scrollTo({top:0,behavior:'smooth'})});
 const song=document.getElementById('song'),bb=document.getElementById('bgm');song.volume=.5;
-fetch('tengaku.mp3',{method:'HEAD'}).then(r=>{if(r.ok){bb.hidden=false;song.preload='auto'}}).catch(()=>{});
+song.addEventListener('error',()=>{bb.hidden=true});song.addEventListener('canplay',()=>{bb.hidden=false},{once:true});
+const fl=document.getElementById('flip');fl.volume=.8;const flip=()=>{try{fl.currentTime=0;const q=fl.play();if(q)q.catch(()=>{})}catch(e){}};
 const ui=on=>{bb.classList.toggle('on',on);bb.setAttribute('aria-label',on?'배경 음악 끄기':'배경 음악 켜기')};
-const play=()=>{if(bb.hidden)return;const p=song.play();if(p)p.then(()=>ui(true)).catch(()=>ui(false))};
+const play=()=>{const p=song.play();if(p)p.then(()=>ui(true)).catch(()=>ui(false))};
 bb.addEventListener('click',()=>{if(song.paused)play();else{song.pause();ui(false)}});
 const intro=document.getElementById('intro');let entered=false;
-const enter=()=>{if(entered)return;entered=true;play();intro.classList.add('hide');setTimeout(()=>intro.hidden=true,800)};
+const enter=()=>{if(entered)return;entered=true;play();flip();intro.classList.add('hide');setTimeout(()=>intro.hidden=true,800)};
 intro.addEventListener('click',enter);intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}});
 }
 </script>
